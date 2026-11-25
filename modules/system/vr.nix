@@ -28,8 +28,8 @@
   environment.systemPackages = with pkgs; [
     # System packages from regular channel
     # Provides adb for working with Meta Quest 3 and 3s.
+    # (sidequest was removed: it ships EOL Electron 29 and is marked insecure in nixpkgs.)
     android-tools
-    sidequest
 
     # XR packages from nixpkgs-xr overlay
     # OpenVR→OpenXR translation: lets SteamVR-only titles run via WiVRn/Monado
