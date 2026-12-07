@@ -30,9 +30,10 @@ in
     vips
   ];
 
-  # Add iterm-automation alias that executes the iterm2 services launcher
+  # Add iterm-automation alias that runs Repo Runner, which needs the iterm2 Python package
   programs.zsh.shellAliases = lib.mkIf config.programs.zsh.enable {
-    st-run = "nix develop --impure \"$NIX_FLAKE_PATH#iterm-automation\" --command python ~/Workspace/socialtables/repo-runner/launchers/iterm2/services.py";
+    st-run = "nix develop --impure \"$NIX_FLAKE_PATH#iterm-automation\" --command ~/Workspace/socialtables/repo-runner/repo-runner";
+    st-update = "nix develop --impure \"$NIX_FLAKE_PATH#iterm-automation\" --command ~/Workspace/socialtables/repo-runner/repo-runner --update";
   };
 
   # Global oxfmt config – matches SocialTables' Prettier style.
