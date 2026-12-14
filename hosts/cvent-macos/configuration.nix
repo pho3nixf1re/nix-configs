@@ -42,6 +42,13 @@
   # systemPackages = with pkgs; [
   # ];
 
+  # Local tap holding localstack pinned at 4.14.0, the last release that runs
+  # without a LocalStack account. See taps/homebrew-localstack/Formula/localstack.rb.
+  # nix-homebrew taps must be packages, so wrap the in-repo directory.
+  nix-homebrew.taps."mturney/homebrew-localstack" =
+    pkgs.runCommandLocal "homebrew-localstack" { }
+      "cp -r ${../../taps/homebrew-localstack} $out";
+
   homebrew = {
     enable = true;
     onActivation = {
@@ -52,7 +59,8 @@
     brews = [
       # From Homebrew rather than nixpkgs: the nixpkgs package tends to break
       # on version bumps (e.g. localstack-ext needing unpackaged build deps).
-      "localstack"
+      # Fully qualified so it resolves to the pinned tap, not homebrew-core.
+      "mturney/localstack/localstack"
     ];
   };
 }
