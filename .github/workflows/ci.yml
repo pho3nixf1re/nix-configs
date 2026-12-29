@@ -51,3 +51,21 @@ jobs:
         env:
           ATTR: ${{ matrix.attr }}
         run: nix eval --raw --no-update-lock-file ".#${ATTR}.drvPath"
+
+  ci-passed:
+    name: CI passed
+    if: always()
+    needs:
+      - flake-check
+      - evaluate
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - name: Require every job to succeed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Job results: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = success ] || exit 1
+          done
