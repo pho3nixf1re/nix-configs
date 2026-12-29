@@ -138,4 +138,20 @@ in
     source = ./autostart;
     recursive = true;
   };
+
+  xdg.configFile."autostart/duplicati.desktop" = lib.mkIf config.services.duplicati.enable {
+    text = ''
+      [Desktop Entry]
+      Type=Application
+      Name=Duplicati Tray
+      Comment=Duplicati backup system tray agent
+      Exec=${pkgs.duplicati}/bin/duplicati --no-hosted-server --read-config-from-db --server-datafolder=${config.services.duplicati.dataDir}
+      Icon=duplicati
+      Terminal=false
+      X-GNOME-Autostart-enabled=true
+      X-KDE-autostart-after=panel
+      Hidden=false
+      NoDisplay=false
+    '';
+  };
 }

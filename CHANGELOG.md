@@ -18,6 +18,10 @@
 
 - `nix flake check --all-systems` failed because `iterm-automation` was defined
   for Linux. The shell is now only defined on `aarch64-darwin`.
+- The Duplicati tray autostart entry used the NixOS host's home directory on the
+  deck. It now follows `services.duplicati.dataDir`.
+- The Neovim plugin ownership check called the macOS form of `/usr/bin/stat`,
+  which misreads the owner on the deck. It now uses `stat` from nixpkgs.
 - Home Manager packages on the NixOS host now follow `nixpkgs-latest`, as the
   2026-09-28 entry describes. The `_module.args.pkgsPath` setting it mentions
   was missing from `flake.nix`, so modules using plain `pkgs` (Firefox, VS Code,
