@@ -26,6 +26,10 @@
 - Flatpak apps can be listed in a use case, and `nix-apply` installs them on NixOS
   and the Steam Deck. They are still updated with Discover or `flatpak update`, and
   apps installed by hand are left alone. Discord is the first one.
+- Claude Desktop on NixOS and the Steam Deck, from Anthropic's official Linux package.
+  The packaging is a copy of an open nixpkgs pull request, until that is merged.
+- Weekly workflow that opens an issue when a new Claude Desktop version is out. Run
+  `modules/home/claude-desktop/update.sh apply` to update.
 
 ### Changed
 
