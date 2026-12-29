@@ -50,12 +50,12 @@ SSH_KEY_PATH=$(mktemp)
 trap "rm -f $SSH_KEY_PATH" EXIT
 
 # Fetch SSH private key from 1Password
-if ! op read "$SSH_KEY_ITEM" > "$SSH_KEY_PATH" 2>/dev/null; then
+if ! op read "$SSH_KEY_ITEM" > "$SSH_KEY_PATH" 2> /dev/null; then
     echo "❌ Failed to fetch SSH key from 1Password"
     echo "   Expected item: $SSH_KEY_ITEM"
     echo ""
     echo "💡 Available SSH keys in 1Password:"
-    op item list --categories "SSH Key" --format json 2>/dev/null | jq -r '.[] | "   - \(.title)"' || echo "   (install jq to see list)"
+    op item list --categories "SSH Key" --format json 2> /dev/null | jq -r '.[] | "   - \(.title)"' || echo "   (install jq to see list)"
     echo ""
     echo "Update \$SSH_KEY_ITEM with the correct path."
     exit 1
@@ -103,7 +103,7 @@ if command -v ssh-to-age &> /dev/null; then
     AGE_KEY_OUTPUT=$(ssh-to-age -private-key -i "$SSH_KEY_PATH" 2>&1)
     EXIT_CODE=$?
 else
-    AGE_KEY_OUTPUT=$(nix shell nixpkgs#ssh-to-age --quiet --command ssh-to-age -private-key -i "$SSH_KEY_PATH" 2>/dev/null)
+    AGE_KEY_OUTPUT=$(nix shell nixpkgs#ssh-to-age --quiet --command ssh-to-age -private-key -i "$SSH_KEY_PATH" 2> /dev/null)
     EXIT_CODE=$?
 fi
 # Re-enable exit on error for cleaner script behavior.

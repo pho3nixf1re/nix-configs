@@ -102,13 +102,17 @@ nix flake check  # Check formatting, statix lints and unused code
 ## Available Configurations
 
 **pho3nixf1re-nixos** (NixOS)
+
 - Target: Full desktop system
 
 **pho3nixf1re-macos** (nix-darwin)
+
 - Target: macOS personal system
 
 **cvent-macos** (nix-darwin)
+
 - Target: macOS work system
 
 **deck** (Home Manager)
+
 - Target: Steam Deck user config

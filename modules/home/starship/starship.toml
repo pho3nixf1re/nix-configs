@@ -3,7 +3,7 @@ command_timeout = 1000
 [character]
 
 [shell]
-disabled=false
+disabled = false
 
 [username]
 

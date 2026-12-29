@@ -1,5 +1,1 @@
-words = [
-    "pkgs",
-    "wezterm",
-    "xdg",
-]
+words = ["pkgs", "wezterm", "xdg"]

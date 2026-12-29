@@ -5,7 +5,7 @@ nix-update() {
   local update_darwin=0
   while [[ $# -gt 0 ]]; do
     case "$1" in
-      -h|--help)
+      -h | --help)
         cat << EOF
 Usage: nix-update [OPTIONS]
 
@@ -24,11 +24,21 @@ Multiple options can be combined: nix-update --latest --darwin
 EOF
         return 0
         ;;
-      --latest)   update_latest=1;   shift ;;
-      --system)   update_system=1;   shift ;;
-      --homebrew) update_homebrew=1; shift ;;
-      --darwin)   update_darwin=1;   shift ;;
-      *) echo "Unknown option: $1" >&2; return 1 ;;
+      --latest)
+        update_latest=1; shift
+        ;;
+      --system)
+        update_system=1; shift
+        ;;
+      --homebrew)
+        update_homebrew=1; shift
+        ;;
+      --darwin)
+        update_darwin=1; shift
+        ;;
+      *)
+        echo "Unknown option: $1" >&2; return 1
+        ;;
     esac
   done
 
@@ -62,7 +72,7 @@ EOF
 nix-dev() {
   if [[ $# -eq 0 ]]; then
     local system
-    system="$(nix eval --impure --raw --expr builtins.currentSystem 2>/dev/null)" || {
+    system="$(nix eval --impure --raw --expr builtins.currentSystem 2> /dev/null)" || {
       echo "Error: unable to determine current Nix system" >&2
       return 1
     }
@@ -87,9 +97,15 @@ nix-apply() {
   local mode="switch"
   while [[ $# -gt 0 ]]; do
     case "$1" in
-      --boot) mode="boot"; shift ;;
-      --test) mode="test"; shift ;;
-      *) echo "Unknown option: $1" >&2; return 1 ;;
+      --boot)
+        mode="boot"; shift
+        ;;
+      --test)
+        mode="test"; shift
+        ;;
+      *)
+        echo "Unknown option: $1" >&2; return 1
+        ;;
     esac
   done
 
@@ -101,13 +117,15 @@ nix-apply() {
     local darwin_host
     case "$USER" in
       pho3nixf1re) darwin_host="pho3nixf1re-macos" ;;
-      mturney)     darwin_host="cvent-macos" ;;
-      *) echo "Error: no Darwin config for user '$USER'" >&2; return 1 ;;
+      mturney) darwin_host="cvent-macos" ;;
+      *)
+        echo "Error: no Darwin config for user '$USER'" >&2; return 1
+        ;;
     esac
     sudo darwin-rebuild switch --flake "$NIX_FLAKE_PATH#${darwin_host}"
   elif command -v nixos-rebuild &> /dev/null; then
     sudo nixos-rebuild "$mode" --flake "$NIX_FLAKE_PATH#pho3nixf1re-nixos"
-  elif grep -qi "steamos" /etc/os-release 2>/dev/null; then
+  elif grep -qi "steamos" /etc/os-release 2> /dev/null; then
     if [[ "$mode" != "switch" ]]; then
       echo "Error: --${mode} is only supported on NixOS" >&2
       return 1
