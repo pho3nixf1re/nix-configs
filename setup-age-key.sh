@@ -40,14 +40,14 @@ fi
 # Check if 1Password is signed in
 if ! op account list &> /dev/null 2>&1; then
     echo "🔓 Unlocking 1Password (use your Yubikey or master password)..."
-    eval $(op signin)
+    eval "$(op signin)"
 fi
 
 echo "📋 Step 1: Getting SSH key from 1Password..."
 
 # Create temporary file for SSH key
 SSH_KEY_PATH=$(mktemp)
-trap "rm -f $SSH_KEY_PATH" EXIT
+trap 'rm -f "$SSH_KEY_PATH"' EXIT
 
 # Fetch SSH private key from 1Password
 if ! op read "$SSH_KEY_ITEM" > "$SSH_KEY_PATH" 2> /dev/null; then
@@ -80,13 +80,13 @@ if grep -q "BEGIN PRIVATE KEY" "$SSH_KEY_PATH"; then
     CONVERTED_KEY=$(mktemp)
     chmod 600 "$CONVERTED_KEY"
     cp "$SSH_KEY_PATH" "$CONVERTED_KEY"
-    trap "rm -f $SSH_KEY_PATH $CONVERTED_KEY" EXIT
+    trap 'rm -f "$SSH_KEY_PATH" "$CONVERTED_KEY"' EXIT
 
     # ssh-keygen -p reads PKCS#8 and rewrites in native OpenSSH format (no -m flag).
     # Use nixpkgs openssh for a consistent modern version across macOS and Linux.
     CONV_OUT=$(nix shell nixpkgs#openssh --quiet --command \
         ssh-keygen -p -P "" -N "" -f "$CONVERTED_KEY" 2>&1) && CONV_RC=0 || CONV_RC=$?
-    if [ $CONV_RC -ne 0 ]; then
+    if [ "$CONV_RC" -ne 0 ]; then
         echo "❌ Failed to convert key from PKCS#8 to OpenSSH format"
         echo "   Output: $CONV_OUT"
         exit 1

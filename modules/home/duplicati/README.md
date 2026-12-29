@@ -80,7 +80,7 @@ services.duplicati = {
 
 By default, backups are stored at:
 
-```
+```text
 ~/mnt/feliciterra/backups/<hostname>/
 ```
 
@@ -95,7 +95,7 @@ This directory is automatically created during home-manager activation.
 
 Once the service is running, access the Duplicati web interface at:
 
-```
+```text
 http://localhost:8200
 ```
 

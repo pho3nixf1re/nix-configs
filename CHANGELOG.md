@@ -8,8 +8,11 @@
   evaluates all four machine configurations on pull requests.
 - `CI passed` check that succeeds only when every other CI job does, so the
   branch rule can require one check instead of listing them all.
-- `nix fmt` formats every Nix file with nixfmt. `nix flake check` and a new CI
-  job check formatting, statix lints and unused code (deadnix).
+- `nix fmt` formats Nix, shell, zsh, Lua, Markdown, TOML, YAML and JSON files.
+- `nix flake check` and a new CI job check formatting, lint each language, check
+  spelling and scan for leaked secrets. CI also scans the full Git history.
+- Optional pre-commit hook that blocks commits containing secrets. See the README
+  to turn it on.
 
 ### Removed
 

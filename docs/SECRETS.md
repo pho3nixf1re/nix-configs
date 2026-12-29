@@ -65,6 +65,7 @@ There are two scripts that can be run independently:
    - Clean up all temporary files (SSH key never stored on disk)
 
 3. **Build your configuration**
+
    ```bash
    sudo nixos-rebuild switch --flake .#pho3nixf1re-nixos
    ```
@@ -120,7 +121,7 @@ To regenerate the age key (e.g., if the SSH key changed in 1Password):
 
 ## How It Works
 
-```
+```text
 ┌─────────────────┐
 │   1Password     │  ← Source of truth
 │                 │     - SMB credentials

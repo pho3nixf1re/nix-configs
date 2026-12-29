@@ -8,7 +8,7 @@ A single Nix flake–based repository supporting:
 
 ## Repository Structure
 
-```
+```text
 .
 ├── flake.nix              # Main flake entry point
 ├── hosts/                 # Host-specific configurations (NixOS, nix-darwin, Home Manager)
@@ -90,8 +90,14 @@ path argument on every command.
 ## Checks
 
 ```bash
-nix fmt          # Format Nix files
-nix flake check  # Check formatting, statix lints and unused code
+nix fmt          # Format every supported file
+nix flake check  # Check formatting, lint, check spelling and scan for secrets
+```
+
+To scan for secrets before every commit, run this once in each clone:
+
+```bash
+git config core.hooksPath .githooks
 ```
 
 ## Documentation

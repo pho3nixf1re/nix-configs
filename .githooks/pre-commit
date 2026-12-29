@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+nix run --inputs-from . nixpkgs-latest#gitleaks -- git --staged --redact --verbose --no-banner

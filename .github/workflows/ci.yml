@@ -61,12 +61,28 @@ jobs:
         with:
           persist-credentials: false
       - uses: cachix/install-nix-action@v32
-      - name: Build the checks
-        run: >-
-          nix build --no-link --no-update-lock-file --keep-going --print-build-logs
-          .#checks.x86_64-linux.formatting
-          .#checks.x86_64-linux.statix
-          .#checks.x86_64-linux.deadnix
+      - name: Build every check
+        run: |
+          names=$(nix eval --raw --no-update-lock-file .#checks.x86_64-linux \
+            --apply 'checks: toString (builtins.attrNames checks)')
+          installables=()
+          for name in $names; do
+            installables+=(".#checks.x86_64-linux.$name")
+          done
+          nix build --no-link --no-update-lock-file --keep-going --print-build-logs \
+            "${installables[@]}"
+
+  secret-scan:
+    name: Secret scan (full history)
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v32
+      - run: nix run --inputs-from . nixpkgs-latest#gitleaks -- git --redact --verbose --no-banner
 
   ci-passed:
     name: CI passed
@@ -75,6 +91,7 @@ jobs:
       - flake-check
       - evaluate
       - lint
+      - secret-scan
     runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:

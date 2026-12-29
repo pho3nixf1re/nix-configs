@@ -9,19 +9,55 @@ let
   generated = "hosts/pho3nixf1re-nixos/hardware-configuration.nix";
 
   formatter = pkgs.treefmt.withConfig {
-    runtimeInputs = [ pkgs.nixfmt ];
+    runtimeInputs = with pkgs; [
+      nixfmt
+      oxfmt
+      shfmt
+      stylua
+    ];
     settings = {
-      excludes = [ generated ];
-      formatter.nixfmt = {
-        command = "nixfmt";
-        includes = [ "*.nix" ];
+      excludes = [
+        generated
+        "LICENSE.md"
+        "secrets/*"
+      ];
+      formatter = {
+        nixfmt = {
+          command = "nixfmt";
+          includes = [ "*.nix" ];
+        };
+        oxfmt = {
+          command = "oxfmt";
+          includes = [
+            "*.json"
+            "*.jsonc"
+            "*.md"
+            "*.toml"
+            "*.yaml"
+            "*.yml"
+          ];
+        };
+        shfmt = {
+          command = "shfmt";
+          options = [ "--write" ];
+          includes = [
+            "*.sh"
+            "*.zsh"
+            ".githooks/*"
+          ];
+        };
+        stylua = {
+          command = "stylua";
+          includes = [ "*.lua" ];
+        };
       };
     };
   };
 
   mkCheck =
-    name: tool: command:
-    pkgs.runCommandLocal "check-${name}" { nativeBuildInputs = [ tool ]; } ''
+    name: tools: command:
+    pkgs.runCommandLocal "check-${name}" { nativeBuildInputs = tools; } ''
+      export HOME=$TMPDIR
       cd ${src}
       ${command}
       touch $out
@@ -31,7 +67,22 @@ in
   inherit formatter;
   checks = {
     formatting = formatter.check src;
-    statix = mkCheck "statix" pkgs.statix "statix check .";
-    deadnix = mkCheck "deadnix" pkgs.deadnix "deadnix --fail --exclude ${generated} -- .";
+
+    actionlint = mkCheck "actionlint" (with pkgs; [
+      actionlint
+      shellcheck
+    ]) "actionlint .github/workflows/*";
+    deadnix = mkCheck "deadnix" [ pkgs.deadnix ] "deadnix --fail --exclude ${generated} -- .";
+    gitleaks = mkCheck "gitleaks" [ pkgs.gitleaks ] "gitleaks dir . --redact --verbose --no-banner";
+    luacheck = mkCheck "luacheck" [ pkgs.luaPackages.luacheck ] "luacheck --no-cache .";
+    markdownlint = mkCheck "markdownlint" [ pkgs.markdownlint-cli2 ] "markdownlint-cli2 '**/*.md'";
+    shellcheck = mkCheck "shellcheck" [ pkgs.shellcheck ] "shellcheck *.sh .githooks/*";
+    statix = mkCheck "statix" [ pkgs.statix ] "statix check .";
+    taplo = mkCheck "taplo" [ pkgs.taplo ] "taplo lint";
+    typos = mkCheck "typos" [ pkgs.typos ] "typos";
+    # zsh -n reads only its first file argument.
+    zsh-syntax = mkCheck "zsh-syntax" [ pkgs.zsh ] ''
+      find . -name '*.zsh' -print0 | xargs -0 -n 1 zsh -n
+    '';
   };
 }
