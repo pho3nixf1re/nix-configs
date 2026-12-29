@@ -151,7 +151,7 @@ action. It also opens one if the pull request is closed without being merged.
 
 ## Documentation
 
-- **[AGENTS.md](docs/AGENTS.md)** - Instructions for AI/human agents
+- **[AGENTS.md](AGENTS.md)** - Instructions for AI/human agents
 - **[SECRETS.md](docs/SECRETS.md)** - Secrets management with 1Password & sops-nix
 
 ## Available Configurations
