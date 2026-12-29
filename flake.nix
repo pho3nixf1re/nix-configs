@@ -56,6 +56,8 @@
       ];
       imports = [
         (inputs.import-tree ./flake-modules)
+        (inputs.import-tree ./usecases)
+        inputs.flake-parts.flakeModules.modules
         ./hosts.nix
       ];
     };

@@ -11,7 +11,8 @@ A single Nix flake–based repository supporting:
 ```text
 .
 ├── flake.nix              # Inputs, and imports of the files below
-├── hosts.nix              # Every machine: its system, user and modules
+├── hosts.nix              # Every machine: its system, user and use cases
+├── usecases/              # One file per use case, with its NixOS, macOS and Home Manager parts
 ├── flake-modules/         # flake-parts modules that build the flake outputs
 ├── hosts/                 # Host-specific configurations (NixOS, nix-darwin, Home Manager)
 ├── modules/               # Reusable Nix modules organized by system type
@@ -19,7 +20,6 @@ A single Nix flake–based repository supporting:
 │   ├── darwin/           # macOS (nix-darwin) specific modules
 │   ├── system/           # System-level configurations
 │   └── shells/           # Shell environment and development shells
-├── profiles/             # Composable profiles that combine multiple modules
 ├── secrets/              # Encrypted secrets (managed via sops-nix)
 └── docs/                 # Documentation and guides
 ```

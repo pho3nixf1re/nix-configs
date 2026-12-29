@@ -30,6 +30,9 @@
   its modules, and `flake-modules/hosts.nix` builds them, so both Macs share one
   builder. No machine's configuration changes. This is the first step in
   organizing the repository by use case.
+- `usecases/` replaces `profiles/` and the shared macOS app lists. Each file holds
+  the NixOS, macOS and Home Manager parts of one use case, and `hosts.nix` lists
+  the use cases of each machine. Every machine keeps the same apps and settings.
 
 ### Removed
 
