@@ -292,6 +292,36 @@
         inherit (lint.${system}) shuck;
       });
 
+      # Run these with `nix run`
+      apps = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs-latest.legacyPackages.${system};
+        in
+        {
+          setup-secrets = {
+            type = "app";
+            program = nixpkgs-latest.lib.getExe (
+              pkgs.writeShellApplication {
+                name = "setup-secrets";
+                # `op` comes from the machine's own configuration because
+                # desktop app integration needs the installed copy.
+                runtimeInputs = with pkgs; [
+                  age
+                  coreutils
+                  gnugrep
+                  openssh
+                  ssh-to-age
+                ];
+                runtimeEnv.SOPS_CONFIG = ./.sops.yaml;
+                text = builtins.readFile ./setup-secrets.sh;
+              }
+            );
+            meta.description = "Fetch the sops key from 1Password and start the services that need it";
+          };
+        }
+      );
+
       # Run these shells with `nix develop`
       devShells = forAllSystems (
         system:
