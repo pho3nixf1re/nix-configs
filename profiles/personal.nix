@@ -33,7 +33,7 @@
     # nativeMessagingHosts = [];
     extensions = [
       { id = "fuoeoabgfenejglbffodgkkbkcdhcgfn"; } # Claude
-     ];
+    ];
   };
 
   programs.claude-code = {
