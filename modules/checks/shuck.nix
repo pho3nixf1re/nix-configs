@@ -1,14 +1,14 @@
 { rustPlatform, fetchFromGitHub }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "shuck";
-  version = "0.2.9";
+  version = "0.2.13";
   src = fetchFromGitHub {
     owner = "ewhauser";
     repo = "shuck";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bREqeKtLNRBuESlrhiM7XWDPLSMiGLAMsMJ/kaK7oUM=";
+    hash = "sha256-OZxxcRRFvtfhKyUubjNsSCxa0JCSEzXKau95D+ODm0M=";
   };
-  cargoHash = "sha256-+8OZ/3fKYxH3RAEbXOt//0Ytd5ADy6DnShW00NqeZB0=";
+  cargoHash = "sha256-HQWOYQ2hnDyLEw9S5ltrd9TD29ZDneQ5vjAOP6q0TvA=";
   cargoBuildFlags = [
     "--package"
     "shuck-cli"

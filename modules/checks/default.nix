@@ -80,7 +80,6 @@ in
       gitleaks
       luaPackages.luacheck
       markdownlint-cli2
-      shellcheck
       statix
       taplo
       typos
@@ -91,16 +90,12 @@ in
   checks = {
     formatting = formatter.check src;
 
-    actionlint = mkCheck "actionlint" (with pkgs; [
-      actionlint
-      shellcheck
-    ]) "actionlint .github/workflows/*";
+    actionlint = mkCheck "actionlint" [ pkgs.actionlint ] "actionlint .github/workflows/*";
     deadnix = mkCheck "deadnix" [ pkgs.deadnix ] "deadnix --fail --exclude ${generated} -- .";
     gitleaks = mkCheck "gitleaks" [ pkgs.gitleaks ] "gitleaks dir . --redact --verbose --no-banner";
     luacheck = mkCheck "luacheck" [ pkgs.luaPackages.luacheck ] "luacheck --no-cache .";
     markdownlint = mkCheck "markdownlint" [ pkgs.markdownlint-cli2 ] "markdownlint-cli2 '**/*.md'";
-    shellcheck = mkCheck "shellcheck" [ pkgs.shellcheck ] "shellcheck *.sh .githooks/*";
-    shuck = mkCheck "shuck" [ shuck ] "shuck check --no-cache modules";
+    shuck = mkCheck "shuck" [ shuck ] "shuck check --no-cache .";
     statix = mkCheck "statix" [ pkgs.statix ] "statix check .";
     taplo = mkCheck "taplo" [ pkgs.taplo ] "taplo lint";
     typos = mkCheck "typos" [ pkgs.typos ] "typos";

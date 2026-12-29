@@ -99,7 +99,7 @@ shell that has them all:
 
 ```bash
 nix develop .#lint
-shuck check modules
+shuck check .
 ```
 
 To scan for secrets before every commit, run this once in each clone:

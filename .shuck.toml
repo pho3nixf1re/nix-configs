@@ -1,0 +1,5 @@
+[lint]
+# Style rules such as quoting are off by default.
+extend-select = ["S"]
+# Shebang, file length and required header or function comments.
+ignore = ["S078", "S080", "S081", "S083", "S084", "S085"]
