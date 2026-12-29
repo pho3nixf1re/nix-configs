@@ -7,7 +7,7 @@ This document provides guidelines for AI assistants and human contributors worki
 ### Do NOT
 
 - ❌ Add system services or kernel config to Home Manager modules
-- ❌ Put host-specific logic in use cases or modules
+- ❌ Put host-specific logic in use cases or modules—use `hosts/` instead
 - ❌ Assume SteamOS system files are writable or persistent
 - ❌ Create circular dependencies between modules
 - ❌ Duplicate configuration across hosts—use a use case instead
@@ -53,7 +53,7 @@ All SteamOS configuration must live in Home Manager. Never assume:
 
 For other distros (Ubuntu, Fedora, Arch):
 
-- Use `homeConfigurations` output
+- Add the machine to `hosts.nix` with `class = "homeManager"`
 - Nix handles package installation via user profile
 - No assumptions about system Nix installation method
 
@@ -114,23 +114,17 @@ would then contain duplicates.
 
 ### Package Overlays
 
-Add to `flake.nix` if needed:
-
-```nix
-pkgs = import nixpkgs {
-  inherit system;
-  overlays = [ /* your overlays */ ];
-};
-```
+Set `nixpkgs.overlays` in a module, and import that module from the use case that
+needs it. `modules/darwin/clang-23-fixes.nix` is an example.
 
 ### Extra Arguments to Modules
 
-Pass through `specialArgs` (NixOS) or `extraSpecialArgs` (Home Manager):
+`flake-modules/hosts.nix` passes these to modules, besides the usual `pkgs`:
 
-```nix
-# In flake.nix
-nixosConfigurations.desktop = nixpkgs.lib.nixosSystem {
-  specialArgs = { inherit inputs; };
-  # ...
-};
-```
+- `pkgsLatest`: the application channel, for Home Manager modules on every
+  machine and NixOS modules.
+- `pkgsSystem`: the system channel, for Home Manager modules on Linux. Use it for
+  packages that must match the running system, such as `kdePackages`.
+- `primaryUser`: the user name, for NixOS modules and Home Manager on NixOS.
+
+Add new ones there, in `specialArgs` (NixOS) or `extraSpecialArgs` (Home Manager).

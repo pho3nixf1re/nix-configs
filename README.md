@@ -14,8 +14,9 @@ A single Nix flake–based repository supporting:
 ├── hosts.nix              # Every machine: its system, user and use cases
 ├── usecases/              # One file per use case, with its NixOS, macOS and Home Manager parts
 ├── flake-modules/         # flake-parts modules that build the flake outputs
-├── hosts/                 # Host-specific configurations (NixOS, nix-darwin, Home Manager)
+├── hosts/                 # Hardware, disks, networking and other settings of one machine
 ├── modules/               # Reusable Nix modules organized by system type
+│   ├── checks/           # Lint, format and secret scan checks
 │   ├── home/             # Home Manager user configurations and dotfiles
 │   ├── darwin/           # macOS (nix-darwin) specific modules
 │   ├── system/           # System-level configurations
@@ -23,6 +24,35 @@ A single Nix flake–based repository supporting:
 ├── secrets/              # Encrypted secrets (managed via sops-nix)
 └── docs/                 # Documentation and guides
 ```
+
+## Changing What a Machine Gets
+
+Each machine in [hosts.nix](hosts.nix) lists its use cases, and each file in
+`usecases/` holds everything for one of them, whether it comes from Nix, Homebrew
+or the App Store.
+
+- **Add an app:** put it in the use case it belongs to. Every machine with that use
+  case gets it.
+- **Add or remove a use case on a machine:** edit its `useCases` list. An unknown
+  name stops the build with an error.
+- **Add a use case:** create `usecases/<name>.nix`. It is loaded automatically once
+  Git tracks it.
+
+```nix
+{
+  flake.modules.nixos.gaming = {
+    programs.steam.enable = true;
+  };
+
+  flake.modules.homeManager.gaming = { pkgs, ... }: {
+    home.packages = [ pkgs.heroic ];
+  };
+}
+```
+
+A use case can have a `nixos`, `darwin` and `homeManager` part. Machines ignore the
+parts for other systems. Don't import one use case from another, because lists such
+as Homebrew casks would then contain duplicates.
 
 ## Setting Up a New Machine
 
