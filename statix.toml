@@ -1,0 +1,2 @@
+disabled = ["repeated_keys"]
+ignore = ["hosts/pho3nixf1re-nixos/hardware-configuration.nix"]

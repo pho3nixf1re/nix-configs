@@ -1,8 +1,5 @@
-{ config, lib, ... }:
+{ lib, ... }:
 
-let
-  cfg = config.local.wirelessAp;
-in
 {
   imports = [
     ./network.nix

@@ -68,13 +68,12 @@ lib.mkIf cfg.enable {
       # mt7921u AP mode is more stable with WiFi 5 than WiFi 6 on some channels.
       wifi6.enable = false;
       band = "5g";
-      channel = cfg.channel;
-      countryCode = cfg.countryCode;
+      inherit (cfg) channel countryCode;
       settings = lib.mkIf (vhtCenterFreqSeg0Idx != null) {
         vht_oper_centr_freq_seg0_idx = vhtCenterFreqSeg0Idx;
       };
       networks.${cfg.wlanInterface} = {
-        ssid = cfg.ssid;
+        inherit (cfg) ssid;
         authentication = {
           mode = "wpa3-sae";
           # Path to plaintext passphrase file decrypted by sops at runtime.

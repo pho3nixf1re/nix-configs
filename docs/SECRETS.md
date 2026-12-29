@@ -16,6 +16,7 @@ This repository uses **sops-nix** with **1Password** as the source of truth for 
 ### Prerequisites
 
 1. **1Password CLI** installed and configured
+
    ```bash
    nix-shell -p _1password
    ```
@@ -41,12 +42,14 @@ There are two scripts that can be run independently:
 #### New Machine (decrypt existing secrets)
 
 1. **Clone the repository**
+
    ```bash
    git clone <repo-url>
    cd nix-configs
    ```
 
 2. **Generate the age key**
+
    ```bash
    # Use default SSH key path
    ./setup-age-key.sh
@@ -62,6 +65,7 @@ There are two scripts that can be run independently:
    - Clean up all temporary files (SSH key never stored on disk)
 
 3. **Build your configuration**
+
    ```bash
    sudo nixos-rebuild switch --flake .#pho3nixf1re-nixos
    ```
@@ -79,6 +83,7 @@ SMB_CREDENTIALS_ITEM="op://Personal/My NAS" ./setup-smb-secrets.sh
 ```
 
 This will:
+
 - Automatically run `setup-age-key.sh` if no age key exists yet
 - Fetch SMB credentials from 1Password
 - Create `secrets/smb.yaml` locally (encrypted, gitignored)
@@ -116,7 +121,7 @@ To regenerate the age key (e.g., if the SSH key changed in 1Password):
 
 ## How It Works
 
-```
+```text
 ┌─────────────────┐
 │   1Password     │  ← Source of truth
 │                 │     - SMB credentials
@@ -166,19 +171,20 @@ To regenerate the age key (e.g., if the SSH key changed in 1Password):
 
 ## Benefits Over Traditional SSH Keys
 
-| Traditional | 1Password SSH |
-|------------|---------------|
-| Keys on disk | Keys in encrypted vault |
-| File permissions for security | Biometric unlock |
-| Manual backup/sync | Automatic sync across devices |
-| No audit trail | Full audit log |
-| Lost laptop = exposed keys | Lost laptop = keys still safe |
+| Traditional                   | 1Password SSH                 |
+| ----------------------------- | ----------------------------- |
+| Keys on disk                  | Keys in encrypted vault       |
+| File permissions for security | Biometric unlock              |
+| Manual backup/sync            | Automatic sync across devices |
+| No audit trail                | Full audit log                |
+| Lost laptop = exposed keys    | Lost laptop = keys still safe |
 
 ## Adding New Secrets
 
 Two patterns depending on whether the secret comes from 1Password or is set manually:
 
 ### 1Password-backed secret (e.g. SMB credentials)
+
 1. Store the secret in 1Password
 2. Create a `setup-<name>-secrets.sh` script following the same pattern as `setup-smb-secrets.sh`
 3. Have it call `./setup-age-key.sh` if `$AGE_KEY_FILE` doesn't exist
@@ -186,6 +192,7 @@ Two patterns depending on whether the secret comes from 1Password or is set manu
 5. Configure the sops-nix module to use it
 
 ### Manually managed secret (e.g. WiFi passphrase)
+
 1. Add a creation rule to `.sops.yaml` for `secrets/<name>.yaml`
 2. Run `sops secrets/<name>.yaml` to create and encrypt the file
 3. Commit the encrypted file to git
@@ -194,6 +201,7 @@ Two patterns depending on whether the secret comes from 1Password or is set manu
 ## On New Machines
 
 The workflow is:
+
 1. Clone repo
 2. Install 1Password CLI (if not already available)
 3. Run `./setup-age-key.sh` (requires 1Password access with Yubikey)
@@ -220,6 +228,7 @@ The age key never leaves your machine and is never committed to git.
 ### "SSH key not found in 1Password"
 
 List your SSH keys and use the environment variable override:
+
 ```bash
 op item list --categories "SSH Key"
 
@@ -232,6 +241,7 @@ Alternatively, you can edit the default in `setup-age-key.sh`.
 ### "Failed to fetch credentials from 1Password"
 
 Ensure your 1Password item has `username` and `password` fields:
+
 ```bash
 # List your items to find the correct path
 op item list

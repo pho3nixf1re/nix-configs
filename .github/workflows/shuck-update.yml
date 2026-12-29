@@ -1,0 +1,43 @@
+name: Shuck update
+
+on:
+  schedule:
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: Look for a new Shuck version
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Open an issue if Shuck is out of date
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current=$(sed -n 's/^ *version = "\(.*\)";/\1/p' modules/checks/shuck.nix)
+          latest=$(git ls-remote --tags --refs https://github.com/ewhauser/shuck \
+            | sed -n 's|.*refs/tags/v\([0-9.]*\)$|\1|p' | sort -V | tail -n 1)
+          echo "Current: $current, latest: $latest"
+          [ -n "$current" ] && [ -n "$latest" ]
+          if [ "$current" = "$latest" ]; then exit 0; fi
+
+          title="Update Shuck to $latest"
+          existing=$(gh issue list --state all --limit 1000 --json title \
+            --jq "map(select(.title == \"$title\")) | length")
+          if [ "$existing" -gt 0 ]; then exit 0; fi
+
+          gh issue create --title "$title" --body "Shuck is pinned to $current in \`modules/checks/shuck.nix\`. To update it, run this and commit the result:
+
+          \`\`\`bash
+          nix run nixpkgs#nix-update -- --flake shuck
+          \`\`\`
+
+          [Shuck releases](https://github.com/ewhauser/shuck/releases)"
