@@ -1,10 +1,4 @@
 {
-  config,
-  sopsAgeKeyFile ? "${config.xdg.configHome}/sops/age/keys.txt",
-  ...
-}:
-
-{
   imports = [
     ../modules/home/base.nix
     ../modules/home/zsh/zsh.nix
@@ -31,11 +25,6 @@
   services.duplicati = {
     enable = true;
     trayIcon = true;
-  };
-
-  sops = {
-    defaultSopsFile = ../secrets/smb.yaml;
-    age.keyFile = sopsAgeKeyFile;
   };
 
   home.username = "pho3nixf1re";

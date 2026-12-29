@@ -24,6 +24,13 @@
 - README steps for setting up a new machine directly from GitHub, without a clone
   or a GitHub login.
 
+### Changed
+
+- `flake.nix` is now built with flake-parts. `hosts.nix` lists every machine and
+  its modules, and `flake-modules/hosts.nix` builds them, so both Macs share one
+  builder. No machine's configuration changes. This is the first step in
+  organizing the repository by use case.
+
 ### Removed
 
 - Intel Mac (`x86_64-darwin`) dev shells. nixpkgs no longer supports the

@@ -1,7 +1,7 @@
 {
+  config,
   pkgs,
   primaryUser,
-  sopsAgeKeyFile,
   ...
 }:
 
@@ -346,7 +346,7 @@
     };
   };
 
-  sops.age.keyFile = sopsAgeKeyFile;
+  sops.age.keyFile = config.home-manager.users.${primaryUser}.sops.age.keyFile;
 
   # Enable custom wireless AP for VR streaming over dedicated connection.
   local.wirelessAp = {

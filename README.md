@@ -10,7 +10,9 @@ A single Nix flake–based repository supporting:
 
 ```text
 .
-├── flake.nix              # Main flake entry point
+├── flake.nix              # Inputs, and imports of the files below
+├── hosts.nix              # Every machine: its system, user and modules
+├── flake-modules/         # flake-parts modules that build the flake outputs
 ├── hosts/                 # Host-specific configurations (NixOS, nix-darwin, Home Manager)
 ├── modules/               # Reusable Nix modules organized by system type
 │   ├── home/             # Home Manager user configurations and dotfiles
