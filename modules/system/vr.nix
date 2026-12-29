@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   # NOTE: This module uses the nixpkgs-xr overlay for VR packages.

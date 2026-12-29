@@ -87,6 +87,13 @@ The variable is used by nix shell aliases (`nix-apply`, `nix-update`,
 `nix-flake`, etc.) to locate the flake without requiring an explicit `--flake`
 path argument on every command.
 
+## Checks
+
+```bash
+nix fmt          # Format Nix files
+nix flake check  # Check formatting, statix lints and unused code
+```
+
 ## Documentation
 
 - **[AGENTS.md](docs/AGENTS.md)** - Instructions for AI/human agents

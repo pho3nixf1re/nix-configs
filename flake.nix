@@ -44,6 +44,7 @@
 
   outputs =
     {
+      self,
       nixpkgs,
       nixpkgs-latest,
       home-manager,
@@ -73,6 +74,19 @@
         {
           home-manager.extraSpecialArgs.pkgsLatest = mkPkgsLatest pkgs.stdenv.hostPlatform.system;
         };
+      forAllSystems = nixpkgs-latest.lib.genAttrs [
+        "aarch64-darwin"
+        "x86_64-linux"
+        "aarch64-linux"
+      ];
+      lint = forAllSystems (
+        system:
+        import ./modules/checks {
+          nixpkgs = nixpkgs-latest;
+          src = self;
+          inherit system;
+        }
+      );
       primaryUser = "pho3nixf1re";
       primaryUserSopsAgeKeyFile = "/home/${primaryUser}/.config/sops/age/keys.txt";
     in
@@ -267,32 +281,31 @@
         };
       };
 
+      # Run with `nix fmt`
+      formatter = forAllSystems (system: lint.${system}.formatter);
+
+      # Run with `nix flake check`
+      checks = forAllSystems (system: lint.${system}.checks);
+
       # Run these shells with `nix develop`
-      devShells =
-        nixpkgs-latest.lib.genAttrs
-          [
-            "aarch64-darwin"
-            "x86_64-linux"
-            "aarch64-linux"
-          ]
-          (
-            system:
-            {
-              database-tools = import ./modules/shells/database-tools.nix {
-                nixpkgs = nixpkgs-latest;
-                inherit system;
-              };
-              bun = import ./modules/shells/bun.nix {
-                nixpkgs = nixpkgs-latest;
-                inherit system;
-              };
-            }
-            // nixpkgs-latest.lib.optionalAttrs (system == "aarch64-darwin") {
-              iterm-automation = import ./modules/shells/iterm-automation.nix {
-                nixpkgs = nixpkgs-latest;
-                inherit system;
-              };
-            }
-          );
+      devShells = forAllSystems (
+        system:
+        {
+          database-tools = import ./modules/shells/database-tools.nix {
+            nixpkgs = nixpkgs-latest;
+            inherit system;
+          };
+          bun = import ./modules/shells/bun.nix {
+            nixpkgs = nixpkgs-latest;
+            inherit system;
+          };
+        }
+        // nixpkgs-latest.lib.optionalAttrs (system == "aarch64-darwin") {
+          iterm-automation = import ./modules/shells/iterm-automation.nix {
+            nixpkgs = nixpkgs-latest;
+            inherit system;
+          };
+        }
+      );
     };
 }

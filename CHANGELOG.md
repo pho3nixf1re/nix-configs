@@ -8,6 +8,8 @@
   evaluates all four machine configurations on pull requests.
 - `CI passed` check that succeeds only when every other CI job does, so the
   branch rule can require one check instead of listing them all.
+- `nix fmt` formats every Nix file with nixfmt. `nix flake check` and a new CI
+  job check formatting, statix lints and unused code (deadnix).
 
 ### Removed
 
