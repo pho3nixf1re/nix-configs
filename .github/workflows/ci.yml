@@ -17,8 +17,8 @@ concurrency:
 jobs:
   flake-check:
     name: Flake check (all systems)
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
@@ -28,8 +28,8 @@ jobs:
 
   evaluate:
     name: Evaluate ${{ matrix.name }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
