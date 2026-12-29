@@ -17,7 +17,7 @@ its public half is listed in `.sops.yaml`.
 Build the configuration first, then run this once:
 
 ```bash
-nix run .#setup-secrets
+nix run github:pho3nixf1re/nix-configs#setup-secrets
 ```
 
 The full order is in the [README](../README.md#setting-up-a-new-machine). Until

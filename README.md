@@ -24,45 +24,43 @@ A single Nix flake–based repository supporting:
 
 ## Setting Up a New Machine
 
-Every machine follows the same order: clone, build, then set up secrets. The
-first build doesn't need any secrets, and it installs the 1Password app and
-command line tool that the last step uses.
+Nix runs this configuration straight from GitHub, so a new machine needs neither
+a clone nor a GitHub login. The first build doesn't need any secrets, and it
+installs the 1Password app and command line tool that the later steps use.
 
-### 1. Clone the repository
-
-It must be at `$HOME/nix-configs` (see [NIX_FLAKE_PATH](#nix_flake_path)).
-
-```bash
-git clone https://github.com/pho3nixf1re/nix-configs.git ~/nix-configs
-cd ~/nix-configs
-```
-
-A fresh NixOS install has no Git, so run `nix-shell -p git` first.
-
-### 2. Build
-
-**NixOS.** After a reinstall the disk IDs change, so regenerate the hardware
-configuration before building:
-
-```bash
-nixos-generate-config --show-hardware-config > hosts/pho3nixf1re-nixos/hardware-configuration.nix
-sudo nixos-rebuild switch --flake .#pho3nixf1re-nixos
-```
+### 1. Build
 
 **macOS.** Install Nix first. Use `pho3nixf1re-macos` on the personal Mac and
 `cvent-macos` on the work Mac:
 
 ```bash
-sudo nix --extra-experimental-features "nix-command flakes" run nix-darwin/master#darwin-rebuild -- switch --flake .#pho3nixf1re-macos
+sudo nix --extra-experimental-features "nix-command flakes" run nix-darwin/master#darwin-rebuild -- switch --flake github:pho3nixf1re/nix-configs#pho3nixf1re-macos
 ```
 
 **Steam Deck.** Install Nix first:
 
 ```bash
-nix --extra-experimental-features "nix-command flakes" run home-manager/master -- switch --flake .#deck
+nix --extra-experimental-features "nix-command flakes" run home-manager/master -- switch --flake github:pho3nixf1re/nix-configs#deck
 ```
 
-### 3. Set up secrets (NixOS and Steam Deck)
+**NixOS.** If the disks still have the IDs in
+[hardware-configuration.nix](hosts/pho3nixf1re-nixos/hardware-configuration.nix):
+
+```bash
+sudo nixos-rebuild switch --flake github:pho3nixf1re/nix-configs#pho3nixf1re-nixos
+```
+
+Reformatting changes those IDs, and a build with the old ones won't boot. After a
+reinstall, clone over HTTPS, which needs no login, and update the file first:
+
+```bash
+nix-shell -p git --run "git clone https://github.com/pho3nixf1re/nix-configs.git ~/nix-configs"
+cd ~/nix-configs
+nixos-generate-config --show-hardware-config > hosts/pho3nixf1re-nixos/hardware-configuration.nix
+sudo nixos-rebuild switch --flake .#pho3nixf1re-nixos
+```
+
+### 2. Set up secrets (NixOS and Steam Deck)
 
 Neither Mac uses secrets from this repository, so skip this step there.
 
@@ -70,7 +68,7 @@ Sign in to the 1Password app and turn on **Settings > Developer > Integrate with
 1Password CLI**. Then, in a new terminal:
 
 ```bash
-nix run .#setup-secrets
+nix --extra-experimental-features "nix-command flakes" run github:pho3nixf1re/nix-configs#setup-secrets
 ```
 
 The command fetches the decryption key from 1Password, checks that it matches
@@ -78,9 +76,23 @@ this repository and starts the services that need it. It is safe to run again.
 
 See [SECRETS.md](docs/SECRETS.md) for how secrets work and how to change them.
 
-### Later builds
+### 3. Clone for later changes
 
-Open a new shell and run `nix-apply`.
+`nix-apply` and the other aliases use a clone at `$HOME/nix-configs`. To push
+from it with the GitHub key in 1Password, turn on **Settings > Developer > Use
+the SSH agent** in the 1Password app, then:
+
+```bash
+git clone git@github.com:pho3nixf1re/nix-configs.git ~/nix-configs
+```
+
+If you already cloned over HTTPS, switch that clone to SSH instead:
+
+```bash
+git -C ~/nix-configs remote set-url origin git@github.com:pho3nixf1re/nix-configs.git
+```
+
+From then on, run `nix-apply` to build.
 
 ## Environment Variables
 
@@ -89,10 +101,8 @@ Open a new shell and run `nix-apply`.
 The `NIX_FLAKE_PATH` environment variable points to your nix-configs repository
 location and is set in [modules/home/zsh/zsh.nix](modules/home/zsh/zsh.nix#L19).
 
-**On fresh installations, this repository must be cloned to
-`$HOME/nix-configs`** for the configuration to work correctly. This location is
-hardcoded in the shell configuration and used throughout the system setup
-process.
+The path is hardcoded to `$HOME/nix-configs`, so clone the repository there. The
+first build doesn't need the clone.
 
 The variable is used by nix shell aliases (`nix-apply`, `nix-update`,
 `nix-flake`, etc.) to locate the flake without requiring an explicit `--flake`

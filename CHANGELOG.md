@@ -18,6 +18,8 @@
   to turn it on.
 - `nix run .#setup-secrets` sets up secrets on a new machine after its first
   build. It replaces `setup-age-key.sh`.
+- README steps for setting up a new machine directly from GitHub, without a clone
+  or a GitHub login.
 
 ### Removed
 
