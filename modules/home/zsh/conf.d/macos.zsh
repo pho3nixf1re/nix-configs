@@ -1,10 +1,13 @@
 # macOS-Specific Configuration
 
+# Set in os-detection.zsh.
+# shuck: disable=C006
 if [[ "$_macos" == "true" ]]; then
   # Fix pyenv to use openssl from homebrew
   alias pyenv='CFLAGS="-I$(brew --prefix openssl)/include" LDFLAGS="-L$(brew --prefix openssl)/lib" pyenv'
 
   # ITerm2 shell integration
+  # shuck: source=/dev/null
   test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
 
   # Add sbin to PATH

@@ -30,6 +30,10 @@
     nix-homebrew = {
       url = "github:zhaofengli/nix-homebrew";
     };
+    shuck = {
+      url = "git+https://github.com/ewhauser/shuck?ref=refs/tags/v0.2.9&shallow=1";
+      flake = false;
+    };
 
     # Optional: Declarative tap management
     homebrew-core = {
@@ -55,6 +59,7 @@
       nix-homebrew,
       homebrew-core,
       homebrew-cask,
+      shuck,
       ...
     }:
     let
@@ -84,7 +89,7 @@
         import ./modules/checks {
           nixpkgs = nixpkgs-latest;
           src = self;
-          inherit system;
+          inherit system shuck;
         }
       );
       primaryUser = "pho3nixf1re";
