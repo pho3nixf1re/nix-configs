@@ -10,8 +10,9 @@
   branch rule can require one check instead of listing them all.
 - `nix fmt` formats Nix, shell, zsh, Lua, Markdown, TOML, YAML and JSON files.
 - `nix flake check` and a new CI job check formatting, lint each language, check
-  spelling and scan for leaked secrets. zsh files are linted with Shuck. CI also
-  scans the full Git history.
+  spelling and scan for leaked secrets. zsh files are linted with Shuck, which CI
+  caches. CI also scans the full Git history.
+- `lint` dev shell with every linter, for running them by hand.
 - Optional pre-commit hook that blocks commits containing secrets. See the README
   to turn it on.
 

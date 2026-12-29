@@ -30,10 +30,6 @@
     nix-homebrew = {
       url = "github:zhaofengli/nix-homebrew";
     };
-    shuck = {
-      url = "git+https://github.com/ewhauser/shuck?ref=refs/tags/v0.2.9&shallow=1";
-      flake = false;
-    };
 
     # Optional: Declarative tap management
     homebrew-core = {
@@ -59,7 +55,6 @@
       nix-homebrew,
       homebrew-core,
       homebrew-cask,
-      shuck,
       ...
     }:
     let
@@ -89,7 +84,7 @@
         import ./modules/checks {
           nixpkgs = nixpkgs-latest;
           src = self;
-          inherit system shuck;
+          inherit system;
         }
       );
       primaryUser = "pho3nixf1re";
@@ -292,10 +287,16 @@
       # Run with `nix flake check`
       checks = forAllSystems (system: lint.${system}.checks);
 
+      # Named so CI can cache it
+      packages = forAllSystems (system: {
+        inherit (lint.${system}) shuck;
+      });
+
       # Run these shells with `nix develop`
       devShells = forAllSystems (
         system:
         {
+          lint = lint.${system}.devShell;
           database-tools = import ./modules/shells/database-tools.nix {
             nixpkgs = nixpkgs-latest;
             inherit system;

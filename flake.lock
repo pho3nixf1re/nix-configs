@@ -293,26 +293,7 @@
         "nixpkgs-latest": "nixpkgs-latest",
         "nixpkgs-xr": "nixpkgs-xr",
         "plasma-manager": "plasma-manager",
-        "shuck": "shuck",
         "sops-nix": "sops-nix"
-      }
-    },
-    "shuck": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794222826,
-        "narHash": "sha256-bREqeKtLNRBuESlrhiM7XWDPLSMiGLAMsMJ/kaK7oUM=",
-        "ref": "refs/tags/v0.2.9",
-        "rev": "8611d2df10b457d864e040168dd53513cc92f57d",
-        "shallow": true,
-        "type": "git",
-        "url": "https://github.com/ewhauser/shuck"
-      },
-      "original": {
-        "ref": "refs/tags/v0.2.9",
-        "shallow": true,
-        "type": "git",
-        "url": "https://github.com/ewhauser/shuck"
       }
     },
     "sops-nix": {

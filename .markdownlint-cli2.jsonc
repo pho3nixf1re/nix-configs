@@ -1,6 +1,9 @@
 {
   "config": {
+    // Maximum line length
     "MD013": false,
+    // Duplicate headings: allow repeats under different parents, such as the
+    // changelog's "Added" and "Fixed" under each date
     "MD024": { "siblings_only": true },
   },
   "ignores": ["CLAUDE.md", "LICENSE.md"],

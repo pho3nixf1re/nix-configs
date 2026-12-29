@@ -32,7 +32,6 @@
       # General development tools and utilities.
       serve
 
-      # The times be a changin', and so must I.
       github-copilot-cli
 
       # Package managers to support tool installations.

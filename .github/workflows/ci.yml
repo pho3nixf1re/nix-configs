@@ -61,6 +61,34 @@ jobs:
         with:
           persist-credentials: false
       - uses: cachix/install-nix-action@v32
+      - name: Find the Shuck store path
+        id: shuck
+        run: |
+          path=$(nix eval --raw --no-update-lock-file .#packages.x86_64-linux.shuck.outPath)
+          echo "path=$path" >> "$GITHUB_OUTPUT"
+          echo "key=shuck-$(basename "$path")" >> "$GITHUB_OUTPUT"
+      - name: Restore Shuck
+        id: restore
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/shuck
+          key: ${{ steps.shuck.outputs.key }}
+      - name: Import the cached Shuck
+        if: steps.restore.outputs.cache-hit == 'true'
+        env:
+          STORE_PATH: ${{ steps.shuck.outputs.path }}
+        run: nix copy --no-check-sigs --from "file://$RUNNER_TEMP/shuck" "$STORE_PATH"
+      - name: Compile Shuck
+        if: steps.restore.outputs.cache-hit != 'true'
+        run: |
+          nix build --no-link --no-update-lock-file .#shuck
+          nix copy --to "file://$RUNNER_TEMP/shuck?compression=zstd" .#shuck
+      - name: Save Shuck
+        if: steps.restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/shuck
+          key: ${{ steps.shuck.outputs.key }}
       - name: Build every check
         run: |
           names=$(nix eval --raw --no-update-lock-file .#checks.x86_64-linux \

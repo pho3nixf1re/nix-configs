@@ -1,6 +1,2 @@
 [files]
 extend-exclude = ["secrets/", "taps/", "*.plist"]
-
-[default.extend-words]
-changin = "changin"
-harware = "harware"

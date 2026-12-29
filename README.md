@@ -94,6 +94,14 @@ nix fmt          # Format every supported file
 nix flake check  # Check formatting, lint, check spelling and scan for secrets
 ```
 
+The linters aren't installed on any machine. To run one by hand, enter the dev
+shell that has them all:
+
+```bash
+nix develop .#lint
+shuck check modules
+```
+
 To scan for secrets before every commit, run this once in each clone:
 
 ```bash
