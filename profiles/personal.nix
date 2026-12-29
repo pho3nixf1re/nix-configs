@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  sopsAgeKeyFile ? "${config.xdg.configHome}/sops/age/keys.txt",
   ...
 }:
 
@@ -55,11 +54,11 @@
   # Configure sops
   sops = {
     defaultSopsFile = ../secrets/smb.yaml;
-    age.keyFile = sopsAgeKeyFile;
+    age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
   };
 
   # Without the key, skip decryption instead of failing the switch.
   systemd.user.services.sops-nix = lib.mkIf (config.sops.secrets != { }) {
-    Unit.ConditionPathExists = sopsAgeKeyFile;
+    Unit.ConditionPathExists = config.sops.age.keyFile;
   };
 }

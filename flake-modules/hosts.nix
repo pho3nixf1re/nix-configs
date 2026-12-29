@@ -30,8 +30,6 @@ let
     sops-nix.homeManagerModules.sops
   ];
 
-  sopsAgeKeyFile = host: "/home/${host.user}/.config/sops/age/keys.txt";
-
   hostsOfClass = class: lib.filterAttrs (_: host: host.class == class) config.hosts;
 
   mkNixos =
@@ -39,7 +37,6 @@ let
     let
       sharedArgs = {
         primaryUser = host.user;
-        sopsAgeKeyFile = sopsAgeKeyFile host;
         pkgsLatest = mkPkgsLatest "x86_64-linux";
       };
     in
@@ -89,7 +86,6 @@ let
         # There is no separate system channel here, so both names are the same.
         pkgsLatest = pkgs;
         pkgsSystem = pkgs;
-        sopsAgeKeyFile = sopsAgeKeyFile host;
       };
       modules = linuxHomeModules ++ host.home;
     };

@@ -1,6 +1,5 @@
 {
   config,
-  sopsAgeKeyFile ? "${config.xdg.configHome}/sops/age/keys.txt",
   ...
 }:
 
@@ -35,7 +34,7 @@
 
   sops = {
     defaultSopsFile = ../secrets/smb.yaml;
-    age.keyFile = sopsAgeKeyFile;
+    age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
   };
 
   home.username = "pho3nixf1re";
