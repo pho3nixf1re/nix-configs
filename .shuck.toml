@@ -1,0 +1,17 @@
+[lint]
+# Style rules such as quoting are off by default.
+extend-select = ["S"]
+ignore = [
+  # Shebang interpreter is outside the allowed list, which excludes zsh
+  "S078",
+  # Script is longer than 100 lines
+  "S080",
+  # Script has no header comment
+  "S081",
+  # Function has no comment above it
+  "S083",
+  # Function comment lacks Globals, Arguments, Outputs or Returns sections
+  "S084",
+  # Script with functions doesn't end by calling `main`
+  "S085",
+]

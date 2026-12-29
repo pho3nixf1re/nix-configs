@@ -1,0 +1,12 @@
+root = true
+
+[*.sh]
+indent_style = space
+indent_size = 4
+space_redirects = true
+
+[*.zsh]
+indent_style = space
+indent_size = 2
+switch_case_indent = true
+space_redirects = true

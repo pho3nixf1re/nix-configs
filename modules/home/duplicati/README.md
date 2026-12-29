@@ -79,11 +79,13 @@ services.duplicati = {
 ## Backup Storage Location
 
 By default, backups are stored at:
-```
+
+```text
 ~/mnt/feliciterra/backups/<hostname>/
 ```
 
 Where `<hostname>` is:
+
 - On NixOS: From `config.networking.hostName`
 - On other systems: From `$HOSTNAME` environment variable
 
@@ -92,7 +94,8 @@ This directory is automatically created during home-manager activation.
 ## Accessing the Web UI
 
 Once the service is running, access the Duplicati web interface at:
-```
+
+```text
 http://localhost:8200
 ```
 
@@ -113,6 +116,7 @@ grep signin ~/Library/Logs/duplicati.log
 The sign-in link is only valid for a few minutes after the server starts — restart the service to get a fresh one. After signing in, set your own password under **Settings → Remote access**; it is stored in the server database (`<dataDir>/Duplicati-server.sqlite`) and persists across restarts.
 
 Alternative sign-in methods:
+
 - **Tray icon** (if `services.duplicati.trayIcon = true`): the icon's **Open** menu item opens the web UI with a fresh sign-in token — no password needed. The tray icon authenticates automatically by reading the connection info from the server database (`--read-config-from-db`).
 - **Command line**: `duplicati-server-util change-password <new-password>` (run with the service stopped and `--server-datafolder <dataDir>`; it authenticates against a running server with `--password`).
 
@@ -169,6 +173,7 @@ systemd.user.services.duplicati.Install.WantedBy = lib.mkForce [];
 ## Backup Configuration
 
 Duplicati stores its configuration in `~/.local/share/duplicati/` by default. This includes:
+
 - Backup job definitions
 - Database of backed-up files
 - Encryption keys (if using encrypted backups)
@@ -236,6 +241,7 @@ The Duplicati service will automatically wait for `smb-mount-feliciterra.service
 ### Service won't start
 
 Check the logs:
+
 ```bash
 # Linux
 journalctl --user -u duplicati -n 50
@@ -245,6 +251,7 @@ tail -n 50 ~/Library/Logs/duplicati.err.log
 ```
 
 Common issues:
+
 - Backup path doesn't exist → Check if SMB mount is working
 - Port already in use → Change the port in configuration
 - Hostname not detected → Set `$HOSTNAME` environment variable (Linux only)
@@ -252,11 +259,13 @@ Common issues:
 ### Can't access web UI
 
 1. Verify service is running:
+
    ```bash
    systemctl --user status duplicati
    ```
 
 2. Check which port it's using:
+
    ```bash
    ss -tlnp | grep duplicati
    ```
@@ -294,6 +303,7 @@ Or add it to your shell configuration.
 ### Backups fail with permission errors
 
 Ensure the user running Duplicati (you) has:
+
 - Read access to source files
 - Write access to backup destination (`~/mnt/feliciterra/backups/<hostname>`)
 

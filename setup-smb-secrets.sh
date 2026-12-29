@@ -46,7 +46,7 @@ fi
 # Check if 1Password is signed in
 if ! op account list &> /dev/null 2>&1; then
     echo "🔓 Unlocking 1Password (use your Yubikey or master password)..."
-    eval $(op signin)
+    eval "$(op signin)"
 fi
 
 # Check if this is an update

@@ -96,7 +96,7 @@ in
       appearance = {
         showMediaControls = true;
         alwaysShowClock = true;
-        wallpaper = wallpaper;
+        inherit wallpaper;
       };
     };
 

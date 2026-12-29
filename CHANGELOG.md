@@ -8,6 +8,14 @@
   evaluates all four machine configurations on pull requests.
 - `CI passed` check that succeeds only when every other CI job does, so the
   branch rule can require one check instead of listing them all.
+- `nix fmt` formats Nix, shell, zsh, Lua, Markdown, TOML, YAML and JSON files.
+- `nix flake check` and a new CI job check formatting, lint each language, check
+  spelling and scan for leaked secrets. Shell and zsh files are linted with Shuck,
+  which CI caches. CI also scans the full Git history.
+- `lint` dev shell with every linter, for running them by hand.
+- Weekly workflow that opens an issue when a new Shuck version is out.
+- Optional pre-commit hook that blocks commits containing secrets. See the README
+  to turn it on.
 
 ### Changed
 

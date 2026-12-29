@@ -77,14 +77,14 @@ in
           Requires = [ "duplicati.service" ];
         };
 
-          # --read-config-from-db lets the tray icon authenticate to the
-          # running service by reading the connection info from its database
-          Service = {
-            Type = "simple";
-            ExecStart = "${pkgs.duplicati}/bin/duplicati --no-hosted-server --read-config-from-db --server-datafolder=${cfg.dataDir} --webservice-port=${toString cfg.port}";
-            Restart = "on-failure";
-            RestartSec = "10s";
-          };
+        # --read-config-from-db lets the tray icon authenticate to the
+        # running service by reading the connection info from its database
+        Service = {
+          Type = "simple";
+          ExecStart = "${pkgs.duplicati}/bin/duplicati --no-hosted-server --read-config-from-db --server-datafolder=${cfg.dataDir} --webservice-port=${toString cfg.port}";
+          Restart = "on-failure";
+          RestartSec = "10s";
+        };
 
         Install = {
           WantedBy = [ "graphical-session.target" ];

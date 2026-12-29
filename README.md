@@ -8,7 +8,7 @@ A single Nix flake–based repository supporting:
 
 ## Repository Structure
 
-```
+```text
 .
 ├── flake.nix              # Inputs, and imports of the files below
 ├── hosts.nix              # Every machine: its system, user and modules
@@ -89,6 +89,27 @@ The variable is used by nix shell aliases (`nix-apply`, `nix-update`,
 `nix-flake`, etc.) to locate the flake without requiring an explicit `--flake`
 path argument on every command.
 
+## Checks
+
+```bash
+nix fmt          # Format every supported file
+nix flake check  # Check formatting, lint, check spelling and scan for secrets
+```
+
+The linters aren't installed on any machine. To run one by hand, enter the dev
+shell that has them all:
+
+```bash
+nix develop .#lint
+shuck check .
+```
+
+To scan for secrets before every commit, run this once in each clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ## Documentation
 
 - **[AGENTS.md](docs/AGENTS.md)** - Instructions for AI/human agents
@@ -97,13 +118,17 @@ path argument on every command.
 ## Available Configurations
 
 **pho3nixf1re-nixos** (NixOS)
+
 - Target: Full desktop system
 
 **pho3nixf1re-macos** (nix-darwin)
+
 - Target: macOS personal system
 
 **cvent-macos** (nix-darwin)
+
 - Target: macOS work system
 
 **deck** (Home Manager)
+
 - Target: Steam Deck user config

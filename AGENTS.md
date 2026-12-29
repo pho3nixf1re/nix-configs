@@ -25,6 +25,7 @@ This document provides guidelines for AI assistants and human contributors worki
 ### NixOS
 
 Full system control is available:
+
 - Systemd services
 - Kernel parameters
 - Boot configuration
@@ -36,11 +37,13 @@ Place system-level config in `../modules/nixos/`.
 ### SteamOS (and Immutable Distros)
 
 **Critical constraints:**
+
 - Root filesystem resets on updates
 - System packages may be overwritten
 - Only `$HOME` is reliably persistent
 
 All SteamOS configuration must live in Home Manager. Never assume:
+
 - Ability to install system packages
 - Persistent `/etc` modifications
 - Control over system services
@@ -48,6 +51,7 @@ All SteamOS configuration must live in Home Manager. Never assume:
 ### Generic Linux
 
 For other distros (Ubuntu, Fedora, Arch):
+
 - Use `homeConfigurations` output
 - Nix handles package installation via user profile
 - No assumptions about system Nix installation method
@@ -123,4 +127,3 @@ nixosConfigurations.desktop = nixpkgs.lib.nixosSystem {
   # ...
 };
 ```
-
