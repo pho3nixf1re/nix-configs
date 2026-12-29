@@ -11,9 +11,12 @@ let
   macosAgentSock = "${config.home.homeDirectory}/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock";
 in
 {
-  xdg.configFile = {
-    "1Password/ssh/agent.toml".source = ./agent.toml;
-  };
+  # Vaults whose SSH keys the agent offers, in order. Use cases can add more.
+  # See: https://developer.1password.com/docs/ssh/agent/config
+  xdg.configFile."1Password/ssh/agent.toml".text = ''
+    [[ssh-keys]]
+    vault = "Private"
+  '';
 
   # Create .1password directory if it does not exist.
   home.file.".1password/.keep".text = "";

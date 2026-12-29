@@ -1,7 +1,13 @@
 {
-  flake.modules.homeManager.work = { pkgs, ... }: {
+  flake.modules.homeManager.work = { lib, pkgs, ... }: {
     imports = [ ../modules/home/cvent/cvent.nix ];
     home.packages = [ pkgs.jetbrains.datagrip ];
+
+    # Offer the Cvent keys before the Private ones.
+    xdg.configFile."1Password/ssh/agent.toml".text = lib.mkBefore ''
+      [[ssh-keys]]
+      vault = "Cvent"
+    '';
 
     programs.awscli.enable = true;
 

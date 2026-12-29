@@ -40,12 +40,15 @@
 - Steam, 1Password, Plasma and the NAS mount's `sudo` rule moved from the NixOS
   host file into their use cases. The host file now holds only hardware, boot,
   networking and other settings for that machine.
+- Only the Cvent Mac's 1Password SSH agent offers keys from the Cvent vault.
+- Firefox on the personal Mac comes only from Homebrew.
 
 ### Removed
 
 - Intel Mac (`x86_64-darwin`) dev shells. nixpkgs no longer supports the
   platform.
 - DBeaver and TablePlus from both Macs.
+- The unused `iterm2` and `canvas-compilation-libraries` modules.
 - `CLAUDE.md` and `docs/AGENTS.md`. Claude Code 2.1.277 and later reads
   `AGENTS.md` directly.
 
