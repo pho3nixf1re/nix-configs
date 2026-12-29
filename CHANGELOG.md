@@ -28,6 +28,9 @@
 
 - Switching Home Manager failed on a machine without the sops key. Decryption
   and the NAS mount are now skipped until the key exists.
+- The NAS mount on the deck needed a passwordless sudo rule that only exists on
+  the NixOS host. The deck now mounts with rclone, which needs no sudo and
+  reconnects when the LAN or VPN comes back.
 - `nix flake check --all-systems` failed because `iterm-automation` was defined
   for Linux. The shell is now only defined on `aarch64-darwin`.
 - The Duplicati tray autostart entry used the NixOS host's home directory on the

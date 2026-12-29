@@ -33,6 +33,10 @@ The command:
 
 It keeps an existing key. Pass `-- --force` to fetch the key again.
 
+On the Steam Deck the NAS folder is mounted even away from home. It returns
+errors until the LAN or VPN is available, then works without a restart. Files
+saved while offline are kept in `~/.cache/rclone` and uploaded on reconnection.
+
 ## Changing the NAS Login
 
 Update the item in 1Password, then:
