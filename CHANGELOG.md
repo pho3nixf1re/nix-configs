@@ -52,6 +52,9 @@
   platform.
 - DBeaver and TablePlus from both Macs.
 - The unused `iterm2` and `canvas-compilation-libraries` modules.
+- The unused `wireless-ap` module, its `secrets/wifi.yaml` passphrase, and the
+  `hostapd` and `dnsmasq` command-line packages that came with it. The wired VR
+  router setup is unchanged.
 - `CLAUDE.md` and `docs/AGENTS.md`. Claude Code 2.1.277 and later reads
   `AGENTS.md` directly.
 

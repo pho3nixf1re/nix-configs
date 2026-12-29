@@ -7,10 +7,9 @@ the configuration is activated or at login, never at build time.
 All machines share one age key. It is derived from an SSH key in 1Password, and
 its public half is listed in `.sops.yaml`.
 
-| File                | Contents                | Used by                                        |
-| ------------------- | ----------------------- | ---------------------------------------------- |
-| `secrets/smb.yaml`  | NAS login               | NixOS, Steam Deck                              |
-| `secrets/wifi.yaml` | Access point passphrase | NixOS, only when `local.wirelessAp` is enabled |
+| File               | Contents  | Used by           |
+| ------------------ | --------- | ----------------- |
+| `secrets/smb.yaml` | NAS login | NixOS, Steam Deck |
 
 ## New Machine
 

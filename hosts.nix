@@ -15,7 +15,6 @@
       ];
       system = [
         ./hosts/pho3nixf1re-nixos/configuration.nix
-        ./modules/system/wireless-ap
         ./modules/system/wired-vr-router
       ];
     };
