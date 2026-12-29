@@ -23,6 +23,9 @@
   not update them.
 - KDE Connect is pinned to `pkgsSystem`, because its plugins must match the
   system's Plasma.
+- Saved HTTPS Git logins on the NixOS host and the deck. The credential helper
+  pointed at `/run/current-system/sw/bin`, where Home Manager never installs
+  `git-credential-manager`; it now uses the package's store path.
 
 ## 2026-09-28
 

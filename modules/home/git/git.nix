@@ -1,6 +1,7 @@
 {
   lib,
   pkgs,
+  pkgsLatest,
   config,
   ...
 }:
@@ -45,7 +46,7 @@ in
 
       # Linux-specific config
       (lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-        credential.helper = "/run/current-system/sw/bin/git-credential-manager";
+        credential.helper = lib.getExe pkgsLatest.git-credential-manager;
         credential.credentialStore = "secretservice";
         merge.tool = "vim";
       })
