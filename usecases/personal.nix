@@ -16,6 +16,8 @@
         # installed by hand from the App Store because mas can't install iPad apps:
         # https://github.com/mas-cli/mas/issues/321
         element-desktop
+        # FOLLOWUP(pr NixOS/nixpkgs#587988 in nixpkgs-latest): use pkgs.claude-desktop, and remove modules/home/claude-desktop and its update workflow
+        (pkgs.callPackage ../modules/home/claude-desktop/package.nix { })
       ];
 
     # Linux only: Macs ignore this and use the cask above.

@@ -1,2 +1,2 @@
 [files]
-extend-exclude = ["secrets/", "taps/", "*.plist"]
+extend-exclude = ["secrets/", "taps/", "*.plist", "*.asc"]
