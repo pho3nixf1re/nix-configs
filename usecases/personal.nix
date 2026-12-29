@@ -18,7 +18,9 @@
         element-desktop
       ];
 
-    programs.firefox.enable = true;
+    # 1Password doesn't work well with the Nix version on macOS, so the Macs use
+    # Homebrew's.
+    programs.firefox.enable = pkgs.stdenv.hostPlatform.isLinux;
     programs.chromium = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       enable = true;
       extensions = [
