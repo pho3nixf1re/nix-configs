@@ -42,6 +42,9 @@
   networking and other settings for that machine.
 - Only the Cvent Mac's 1Password SSH agent offers keys from the Cvent vault.
 - Firefox on the personal Mac comes only from Homebrew.
+- `nix-update --latest` also updates `flake-parts` and `import-tree`.
+- The README explains how to change what a machine gets, and `AGENTS.md` describes
+  the arguments that modules receive.
 
 ### Removed
 
