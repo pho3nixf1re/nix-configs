@@ -14,6 +14,9 @@
   which CI caches. CI also scans the full Git history.
 - `lint` dev shell with every linter, for running them by hand.
 - Weekly workflow that opens an issue when a new Shuck version is out.
+- `FOLLOWUP` comments flag temporary workarounds. A weekly workflow checks them and
+  opens an issue when one can be removed or its upstream fix was closed. See the
+  README for the format.
 - Optional pre-commit hook that blocks commits containing secrets. See the README
   to turn it on.
 - `nix run .#setup-secrets` sets up secrets on a new machine after its first
@@ -56,6 +59,9 @@
 - Saved HTTPS Git logins on the NixOS host and the deck. The credential helper
   pointed at `/run/current-system/sw/bin`, where Home Manager never installs
   `git-credential-manager`; it now uses the package's store path.
+- `nix-apply` failed on both Macs because WezTerm and `gfxstream`, which Colima
+  pulls in, do not compile with the Clang 23 in the updated `nixpkgs-latest`. The
+  Macs now build them with that error turned back into a warning.
 
 ## 2026-09-28
 

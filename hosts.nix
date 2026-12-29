@@ -38,6 +38,7 @@
         ./modules/darwin/macos-apps.nix
         ./modules/darwin/personal-apps.nix
         ./modules/darwin/appearance.nix
+        ./modules/darwin/clang-23-fixes.nix
         ./modules/darwin/store-cleanup.nix
         ./modules/system/common.nix
       ];
@@ -54,6 +55,7 @@
         ./hosts/cvent-macos/configuration.nix
         ./modules/darwin/macos-apps.nix
         ./modules/darwin/appearance.nix
+        ./modules/darwin/clang-23-fixes.nix
         ./modules/darwin/store-cleanup.nix
         ./modules/system/common.nix
       ];

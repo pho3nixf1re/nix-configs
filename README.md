@@ -131,6 +131,24 @@ To scan for secrets before every commit, run this once in each clone:
 git config core.hooksPath .githooks
 ```
 
+## Temporary workarounds
+
+Flag a workaround that should be removed later with a `FOLLOWUP` comment on one
+line. The condition says what it is waiting for, and the text says what to do then:
+
+```nix
+# FOLLOWUP(pr NixOS/nixpkgs#123 in nixpkgs-latest): remove the foo override
+# FOLLOWUP(cached foo for aarch64-darwin in nixpkgs-latest): remove the foo override
+```
+
+- `pr` waits until the pull request is merged and has reached the branch that the
+  flake input follows.
+- `cached` waits until the unmodified package is in cache.nixos.org. Use it when
+  there is no pull request to wait for.
+
+A workflow checks every comment on Mondays and opens one issue for each that needs
+action. It also opens one if the pull request is closed without being merged.
+
 ## Documentation
 
 - **[AGENTS.md](docs/AGENTS.md)** - Instructions for AI/human agents
