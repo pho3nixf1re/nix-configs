@@ -12,8 +12,8 @@ Usage: nix-update [OPTIONS]
 Update flake inputs for nix configurations.
 
 OPTIONS:
-   --latest      Update nixpkgs-latest, home-manager, sops-nix, flake-parts, and
-                 import-tree (apps, and the libraries that build this flake)
+   --latest      Update nixpkgs-latest, home-manager, sops-nix, nix-flatpak,
+                 flake-parts, and import-tree (apps, and the libraries that build this flake)
    --system      Update nixpkgs, plasma-manager, and nixpkgs-xr
                  (system channel: kernel, Plasma, VR packages)
    --homebrew    Update homebrew-core, homebrew-cask, and nix-homebrew
@@ -49,8 +49,8 @@ EOF
   fi
 
   if [[ $update_latest -eq 1 ]]; then
-    echo "Updating nixpkgs-latest, home-manager, sops-nix, flake-parts, and import-tree (apps and flake libraries)..."
-    nix flake update nixpkgs-latest home-manager sops-nix flake-parts import-tree --flake "$NIX_FLAKE_PATH"
+    echo "Updating nixpkgs-latest, home-manager, sops-nix, nix-flatpak, flake-parts, and import-tree (apps and flake libraries)..."
+    nix flake update nixpkgs-latest home-manager sops-nix nix-flatpak flake-parts import-tree --flake "$NIX_FLAKE_PATH"
   fi
 
   if [[ $update_system -eq 1 ]]; then

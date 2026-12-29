@@ -9,6 +9,7 @@ let
   inherit (inputs)
     home-manager
     nix-darwin
+    nix-flatpak
     nix-homebrew
     nixpkgs
     nixpkgs-latest
@@ -28,6 +29,7 @@ let
   linuxHomeModules = [
     plasma-manager.homeModules.plasma-manager
     sops-nix.homeManagerModules.sops
+    nix-flatpak.homeManagerModules.nix-flatpak
   ];
 
   hostsOfClass = class: lib.filterAttrs (_: host: host.class == class) config.hosts;
@@ -80,6 +82,7 @@ let
       ++ host.system
       ++ [
         sops-nix.nixosModules.sops
+        nix-flatpak.nixosModules.nix-flatpak
         home-manager.nixosModules.home-manager
         {
           home-manager = {
@@ -155,7 +158,10 @@ let
               useGlobalPkgs = true;
               useUserPackages = true;
               backupFileExtension = "backup";
-              sharedModules = [ sops-nix.homeManagerModules.sops ];
+              sharedModules = [
+                sops-nix.homeManagerModules.sops
+                nix-flatpak.homeManagerModules.nix-flatpak
+              ];
               users.${host.user}.imports = homeModules host;
             };
           }

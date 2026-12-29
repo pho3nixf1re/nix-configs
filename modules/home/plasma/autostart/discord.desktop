@@ -1,10 +1,11 @@
 [Desktop Entry]
 Categories=Network;InstantMessaging
-Exec=Discord
+Exec=flatpak run com.discordapp.Discord
 GenericName=All-in-one cross-platform voice and text chat for gamers
-Icon=discord
+Icon=com.discordapp.Discord
 MimeType=x-scheme-handler/discord
 Name=Discord
 StartupWMClass=discord
 Type=Application
 Version=1.5
+X-Flatpak=com.discordapp.Discord

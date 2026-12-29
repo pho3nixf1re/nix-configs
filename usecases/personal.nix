@@ -18,6 +18,9 @@
         element-desktop
       ];
 
+    # Linux only: Macs ignore this and use the cask above.
+    services.flatpak.packages = [ "com.discordapp.Discord" ];
+
     # 1Password doesn't work well with the Nix version on macOS, so the Macs use
     # Homebrew's.
     programs.firefox.enable = pkgs.stdenv.hostPlatform.isLinux;

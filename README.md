@@ -28,8 +28,8 @@ A single Nix flake–based repository supporting:
 ## Changing What a Machine Gets
 
 Each machine in [hosts.nix](hosts.nix) lists its use cases, and each file in
-`usecases/` holds everything for one of them, whether it comes from Nix, Homebrew
-or the App Store.
+`usecases/` holds everything for one of them, whether it comes from Nix,
+Homebrew, the App Store or Flatpak.
 
 - **Add an app:** put it in the use case it belongs to. Every machine with that use
   case gets it.
@@ -53,6 +53,27 @@ or the App Store.
 A use case can have a `nixos`, `darwin` and `homeManager` part. Machines ignore the
 parts for other systems. Don't import one use case from another, because lists such
 as Homebrew casks would then contain duplicates.
+
+### Flatpak apps
+
+Every Linux machine with the `plasma` use case manages Flatpak apps. List
+[Flathub](https://flathub.org) app IDs in the `homeManager` part of a use case. Macs
+ignore the list.
+
+```nix
+flake.modules.homeManager.personal = {
+  services.flatpak.packages = [ "com.discordapp.Discord" ];
+};
+```
+
+- `nix-apply` installs listed apps for the whole system on NixOS, and for the user on
+  other distros such as SteamOS. It leaves an app that is already installed there as
+  it is.
+- Update apps with Discover or `flatpak update`. `nix-apply` never changes their
+  versions.
+- Apps installed by hand stay installed. Removing an app from the list uninstalls
+  it, but keeps its data in `~/.var/app`.
+- If you uninstall a listed app by hand, `nix-apply` doesn't install it again.
 
 ## Setting Up a New Machine
 
