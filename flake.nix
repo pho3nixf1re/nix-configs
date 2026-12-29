@@ -291,8 +291,6 @@
                 inherit system;
               };
             }
-            # iTerm2 only runs on macOS, and nixpkgs marks its Python package
-            # unsupported everywhere else.
             // nixpkgs-latest.lib.optionalAttrs (system == "aarch64-darwin") {
               iterm-automation = import ./modules/shells/iterm-automation.nix {
                 nixpkgs = nixpkgs-latest;

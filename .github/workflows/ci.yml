@@ -15,8 +15,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Everything here is evaluated, not built, so Linux can cover the macOS
-  # configurations too.
   flake-check:
     name: Flake check (all systems)
     runs-on: ubuntu-latest
@@ -28,8 +26,6 @@ jobs:
       - uses: cachix/install-nix-action@v32
       - run: nix flake check --all-systems --no-build --no-update-lock-file
 
-  # `nix flake check` does not evaluate darwinConfigurations or
-  # homeConfigurations, so each machine is evaluated explicitly.
   evaluate:
     name: Evaluate ${{ matrix.name }}
     runs-on: ubuntu-latest
