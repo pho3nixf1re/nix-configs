@@ -23,6 +23,9 @@
   build. It replaces `setup-age-key.sh`.
 - README steps for setting up a new machine directly from GitHub, without a clone
   or a GitHub login.
+- Flatpak apps can be listed in a use case, and `nix-apply` installs them on NixOS
+  and the Steam Deck. They are still updated with Discover or `flatpak update`, and
+  apps installed by hand are left alone. Discord is the first one.
 
 ### Changed
 
@@ -42,7 +45,8 @@
   networking and other settings for that machine.
 - Only the Cvent Mac's 1Password SSH agent offers keys from the Cvent vault.
 - Firefox on the personal Mac comes only from Homebrew.
-- `nix-update --latest` also updates `flake-parts` and `import-tree`.
+- `nix-update --latest` also updates `flake-parts`, `import-tree` and
+  `nix-flatpak`.
 - The README explains how to change what a machine gets, and `AGENTS.md` describes
   the arguments that modules receive.
 
@@ -84,6 +88,8 @@
 - `nix-apply` failed on both Macs because WezTerm and `gfxstream`, which Colima
   pulls in, do not compile with the Clang 23 in the updated `nixpkgs-latest`. The
   Macs now build them with that error turned back into a warning.
+- Discord didn't start at login on NixOS and the deck, because the autostart entry
+  ran a command that the Flatpak doesn't provide.
 
 ## 2026-09-28
 
