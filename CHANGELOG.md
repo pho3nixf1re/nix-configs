@@ -16,6 +16,8 @@
 - Weekly workflow that opens an issue when a new Shuck version is out.
 - Optional pre-commit hook that blocks commits containing secrets. See the README
   to turn it on.
+- `nix run .#setup-secrets` sets up secrets on a new machine after its first
+  build. It replaces `setup-age-key.sh`.
 
 ### Removed
 
@@ -24,6 +26,8 @@
 
 ### Fixed
 
+- Switching Home Manager failed on a machine without the sops key. Decryption
+  and the NAS mount are now skipped until the key exists.
 - `nix flake check --all-systems` failed because `iterm-automation` was defined
   for Linux. The shell is now only defined on `aarch64-darwin`.
 - The Duplicati tray autostart entry used the NixOS host's home directory on the

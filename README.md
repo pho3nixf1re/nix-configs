@@ -22,54 +22,65 @@ A single Nix flake–based repository supporting:
 └── docs/                 # Documentation and guides
 ```
 
-## Quick Start
+## Setting Up a New Machine
 
-### On NixOS
+Every machine follows the same order: clone, build, then set up secrets. The
+first build doesn't need any secrets, and it installs the 1Password app and
+command line tool that the last step uses.
+
+### 1. Clone the repository
+
+It must be at `$HOME/nix-configs` (see [NIX_FLAKE_PATH](#nix_flake_path)).
 
 ```bash
+git clone https://github.com/pho3nixf1re/nix-configs.git ~/nix-configs
+cd ~/nix-configs
+```
+
+A fresh NixOS install has no Git, so run `nix-shell -p git` first.
+
+### 2. Build
+
+**NixOS.** After a reinstall the disk IDs change, so regenerate the hardware
+configuration before building:
+
+```bash
+nixos-generate-config --show-hardware-config > hosts/pho3nixf1re-nixos/hardware-configuration.nix
 sudo nixos-rebuild switch --flake .#pho3nixf1re-nixos
 ```
 
-### On SteamOS
+**macOS.** Install Nix first. Use `pho3nixf1re-macos` on the personal Mac and
+`cvent-macos` on the work Mac:
 
 ```bash
-nix run home-manager/master -- switch --flake .#deck
+sudo nix --extra-experimental-features "nix-command flakes" run nix-darwin/master#darwin-rebuild -- switch --flake .#pho3nixf1re-macos
 ```
 
-### On macOS with nix-darwin
-
-First time setup requires installing [nix-darwin](https://github.com/nix-darwin/nix-darwin#readme):
+**Steam Deck.** Install Nix first:
 
 ```bash
-# Build and activate the darwin configuration
-# (use pho3nixf1re-macos on the personal Mac, cvent-macos on the work Mac)
-sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .#pho3nixf1re-macos
-
-# After first activation, use darwin-rebuild for subsequent builds
-sudo darwin-rebuild switch --flake .#pho3nixf1re-macos
+nix --extra-experimental-features "nix-command flakes" run home-manager/master -- switch --flake .#deck
 ```
 
-## Secrets
+### 3. Set up secrets (NixOS and Steam Deck)
 
-On a fresh installation, set up the age decryption key from 1Password:
+Neither Mac uses secrets from this repository, so skip this step there.
+
+Sign in to the 1Password app and turn on **Settings > Developer > Integrate with
+1Password CLI**. Then, in a new terminal:
 
 ```bash
-# Generate age key (one-time setup per machine)
-./setup-age-key.sh
+nix run .#setup-secrets
 ```
 
-To create or update encrypted SMB credentials:
+The command fetches the decryption key from 1Password, checks that it matches
+this repository and starts the services that need it. It is safe to run again.
 
-```bash
-# Fetches credentials from 1Password and encrypts them with sops
-./setup-smb-secrets.sh
-```
+See [SECRETS.md](docs/SECRETS.md) for how secrets work and how to change them.
 
-The age key enables sops-nix to decrypt secrets at build time. You only need to
-run `setup-smb-secrets.sh` if the encrypted secrets need to be created or
-refreshed after changing in 1Password.
+### Later builds
 
-For more details, see [SECRETS.md](docs/SECRETS.md).
+Open a new shell and run `nix-apply`.
 
 ## Environment Variables
 

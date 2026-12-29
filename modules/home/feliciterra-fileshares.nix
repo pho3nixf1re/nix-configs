@@ -76,8 +76,13 @@ in
 
         Unit = {
           Description = "Mount SMB share: ${mount.share}";
-          After = [ "network-online.target" ];
+          After = [
+            "network-online.target"
+            "sops-nix.service"
+          ];
           Wants = [ "network-online.target" ];
+          # Skipped until `nix run .#setup-secrets` has run.
+          ConditionPathExists = envFile;
         };
 
         Service = {
