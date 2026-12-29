@@ -30,11 +30,21 @@
   its modules, and `flake-modules/hosts.nix` builds them, so both Macs share one
   builder. No machine's configuration changes. This is the first step in
   organizing the repository by use case.
+- `usecases/` replaces `profiles/` and the shared macOS app lists. Each file holds
+  the NixOS, macOS and Home Manager parts of one use case, and `hosts.nix` lists
+  the use cases of each machine.
+- The Steam Deck's Nix config now turns on `nix-command` and flakes, like the other
+  machines.
+- `AGENTS.md` at the repository root is the only copy of the agent instructions, and
+  its paths are now relative to the root.
 
 ### Removed
 
 - Intel Mac (`x86_64-darwin`) dev shells. nixpkgs no longer supports the
   platform.
+- DBeaver and TablePlus from both Macs.
+- `CLAUDE.md` and `docs/AGENTS.md`. Claude Code 2.1.277 and later reads
+  `AGENTS.md` directly.
 
 ### Fixed
 

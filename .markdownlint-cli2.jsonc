@@ -6,5 +6,5 @@
     // changelog's "Added" and "Fixed" under each date
     "MD024": { "siblings_only": true },
   },
-  "ignores": ["CLAUDE.md", "LICENSE.md"],
+  "ignores": ["LICENSE.md"],
 }

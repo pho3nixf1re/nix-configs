@@ -7,15 +7,15 @@ This document provides guidelines for AI assistants and human contributors worki
 ### Do NOT
 
 - ❌ Add system services or kernel config to Home Manager modules
-- ❌ Put host-specific logic in profiles or modules
+- ❌ Put host-specific logic in use cases or modules
 - ❌ Assume SteamOS system files are writable or persistent
 - ❌ Create circular dependencies between modules
-- ❌ Duplicate configuration across hosts—use profiles instead
+- ❌ Duplicate configuration across hosts—use a use case instead
 
 ### Do
 
 - ✅ Keep modules minimal and single-purpose
-- ✅ Prefer profiles for composing functionality
+- ✅ Prefer use cases for composing functionality
 - ✅ Test that Home Manager configs work standalone
 - ✅ Document non-obvious configuration choices
 - ✅ Keep defaults minimal—users opt-in to features
@@ -33,7 +33,7 @@ Full system control is available:
 - Network management
 - User creation
 
-Place system-level config in `../modules/nixos/`.
+Place system-level config in `modules/system/`.
 
 ### SteamOS (and Immutable Distros)
 
@@ -61,23 +61,29 @@ For other distros (Ubuntu, Fedora, Arch):
 
 ### Home Manager Modules
 
-Place Home Manager modules in `../modules/home/`.
+Place Home Manager modules in `modules/home/`.
 
 ### MacOS Modules
 
-Place MacOS (darwin) modules in `../modules/darwin/`.
+Place MacOS (darwin) modules in `modules/darwin/`.
 
 ### NixOS Modules
 
-Place NixOS system modules in `../modules/system/`.
+Place NixOS system modules in `modules/system/`.
 
-### Profiles (`profiles/`)
+### Use Cases (`usecases/`)
 
-Compose modules into meaningful bundles. Examples:
+Each file holds one use case, with its parts for each system type:
+`flake.modules.nixos.<name>`, `flake.modules.darwin.<name>` and
+`flake.modules.homeManager.<name>`. `hosts.nix` lists the use cases of each
+machine. Examples:
 
-- **`personal.nix`** — Base user setup used outside of work machines.
-- **`dev.nix`** — Developer profile.
-- **`desktop-system.nix`** — Desktop-specific profile.
+- **`core.nix`** — Shell, terminal, Git and editor on every machine.
+- **`personal.nix`** — Apps for personal machines only.
+- **`work.nix`** — Cvent settings and tools.
+
+A use case must not import another one, because lists such as Homebrew casks
+would then contain duplicates.
 
 ## Adding Features
 
@@ -85,11 +91,11 @@ Compose modules into meaningful bundles. Examples:
 
 1. **Identify scope**: Is this user-level or system-level? Is this MacOS or Linux?
 2. **Choose location**:
-   - User-level -> `../modules/home/`
-   - MacOS-specific -> `../modules/darwin/`
-   - System-level -> `../modules/system/`
+   - User-level -> `modules/home/`
+   - MacOS-specific -> `modules/darwin/`
+   - System-level -> `modules/system/`
 3. **Create focused module**: One concern per file
-4. **Update profile**: Import new module where appropriate
+4. **Update the use case**: Import the new module in the matching `usecases/` file
 
 ## Common Patterns
 

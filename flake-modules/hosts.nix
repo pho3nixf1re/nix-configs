@@ -32,6 +32,27 @@ let
 
   hostsOfClass = class: lib.filterAttrs (_: host: host.class == class) config.hosts;
 
+  useCaseNames = lib.unique (lib.concatMap lib.attrNames (lib.attrValues config.flake.modules));
+
+  # The parts of a host's use cases that exist for one class.
+  partsFor =
+    class: host:
+    lib.concatMap (
+      name: lib.optional (config.flake.modules.${class} ? ${name}) config.flake.modules.${class}.${name}
+    ) host.useCases;
+
+  homeModules =
+    host:
+    [
+      {
+        home.username = host.user;
+        home.homeDirectory = (if host.class == "darwin" then "/Users/" else "/home/") + host.user;
+        home.stateVersion = "26.05";
+      }
+    ]
+    ++ partsFor "homeManager" host
+    ++ host.home;
+
   mkNixos =
     host:
     let
@@ -55,6 +76,7 @@ let
         )
         nixpkgs-xr.nixosModules.nixpkgs-xr
       ]
+      ++ partsFor "nixos" host
       ++ host.system
       ++ [
         sops-nix.nixosModules.sops
@@ -68,7 +90,7 @@ let
             users.${host.user} = {
               _module.args.pkgsPath = nixpkgs-latest.outPath;
               nixpkgs.config.allowUnfree = true;
-              imports = host.home;
+              imports = homeModules host;
             };
           };
         }
@@ -87,7 +109,7 @@ let
         pkgsLatest = pkgs;
         pkgsSystem = pkgs;
       };
-      modules = linuxHomeModules ++ host.home;
+      modules = linuxHomeModules ++ homeModules host;
     };
 
   mkDarwin =
@@ -102,6 +124,7 @@ let
         )
         nix-homebrew.darwinModules.nix-homebrew
       ]
+      ++ partsFor "darwin" host
       ++ host.system
       ++ [
         home-manager.darwinModules.home-manager
@@ -122,12 +145,18 @@ let
             };
             homebrew.taps = builtins.attrNames config.nix-homebrew.taps;
 
+            system.primaryUser = host.user;
+            users.users.${host.user} = {
+              name = host.user;
+              home = "/Users/${host.user}";
+            };
+
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
               backupFileExtension = "backup";
               sharedModules = [ sops-nix.homeManagerModules.sops ];
-              users.${host.user}.imports = host.home;
+              users.${host.user}.imports = homeModules host;
             };
           }
         )
@@ -152,6 +181,7 @@ in
             ];
           };
           user = lib.mkOption { type = lib.types.str; };
+          useCases = lib.mkOption { type = lib.types.listOf (lib.types.enum useCaseNames); };
           system = moduleList;
           home = moduleList;
         };
