@@ -21,6 +21,8 @@ in
 
   services.kdeconnect = {
     enable = true;
+    # Ships Plasma/Dolphin plugins, so it must match the system's Plasma too.
+    package = pkgsSystem.kdePackages.kdeconnect-kde;
     indicator = true;
   };
 
