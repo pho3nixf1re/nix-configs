@@ -16,6 +16,13 @@
 
 - `nix flake check --all-systems` failed because `iterm-automation` was defined
   for Linux. The shell is now only defined on `aarch64-darwin`.
+- Home Manager packages on the NixOS host now follow `nixpkgs-latest`, as the
+  2026-09-28 entry describes. The `_module.args.pkgsPath` setting it mentions
+  was missing from `flake.nix`, so modules using plain `pkgs` (Firefox, VS Code,
+  Claude Code, ...) stayed on the system channel and `nix-update --latest` did
+  not update them.
+- KDE Connect is pinned to `pkgsSystem`, because its plugins must match the
+  system's Plasma.
 
 ## 2026-09-28
 

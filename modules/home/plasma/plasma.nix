@@ -21,6 +21,7 @@ in
 
   services.kdeconnect = {
     enable = true;
+    package = pkgsSystem.kdePackages.kdeconnect-kde;
     indicator = true;
   };
 
