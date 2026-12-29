@@ -11,7 +11,7 @@
   home.activation.fixNvimPluginOwnership = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     for path in "$HOME/.local/share/nvim" "$HOME/.config/nvim/lazy-lock.json"; do
       if [ -e "$path" ]; then
-        owner="$(/usr/bin/stat -f %Su "$path" 2>/dev/null || stat -c %U "$path" 2>/dev/null)"
+        owner="$(${pkgs.coreutils}/bin/stat -c %U "$path" 2>/dev/null)"
         if [ -n "$owner" ] && [ "$owner" != "$(id -un)" ]; then
           chown -R "$(id -un)" "$path" 2>/dev/null || true
         fi
