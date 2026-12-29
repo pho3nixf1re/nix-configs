@@ -298,15 +298,6 @@
 
   sops.age.keyFile = config.home-manager.users.${primaryUser}.sops.age.keyFile;
 
-  # Enable custom wireless AP for VR streaming over dedicated connection.
-  local.wirelessAp = {
-    enable = false;
-    wlanInterface = "wlp42s0f3u1";
-    wanInterface = "enp39s0";
-    ssid = "VR-Streaming";
-    channel = 149;
-  };
-
   # USB-attached wired router path for VR streaming experiments.
   local.wiredVrRouter = {
     enable = true;

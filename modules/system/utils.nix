@@ -5,7 +5,5 @@
     iw
     usbutils
     wirelesstools
-    hostapd
-    dnsmasq
   ];
 }
