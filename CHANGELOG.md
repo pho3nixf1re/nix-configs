@@ -52,6 +52,9 @@
 - Saved HTTPS Git logins on the NixOS host and the deck. The credential helper
   pointed at `/run/current-system/sw/bin`, where Home Manager never installs
   `git-credential-manager`; it now uses the package's store path.
+- `nix-apply` failed on both Macs because WezTerm and `gfxstream`, which Colima
+  pulls in, do not compile with the Clang 23 in the updated `nixpkgs-latest`. The
+  Macs now build them with that error turned back into a warning.
 
 ## 2026-09-28
 
