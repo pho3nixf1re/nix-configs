@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-29
+
+### Added
+
+- CI workflow that runs `nix flake check` for every supported system and
+  evaluates all four machine configurations on pull requests.
+
+### Removed
+
+- Intel Mac (`x86_64-darwin`) dev shells. nixpkgs no longer supports the
+  platform.
+
+### Fixed
+
+- `nix flake check --all-systems` failed because `iterm-automation` was defined
+  for Linux. The shell is now only defined on `aarch64-darwin`.
+
 ## 2026-09-28
 
 ### Changed

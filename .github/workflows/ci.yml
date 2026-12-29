@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Everything here is evaluated, not built, so Linux can cover the macOS
+  # configurations too.
+  flake-check:
+    name: Flake check (all systems)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v32
+      - run: nix flake check --all-systems --no-build --no-update-lock-file
+
+  # `nix flake check` does not evaluate darwinConfigurations or
+  # homeConfigurations, so each machine is evaluated explicitly.
+  evaluate:
+    name: Evaluate ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: pho3nixf1re-nixos
+            attr: nixosConfigurations.pho3nixf1re-nixos.config.system.build.toplevel
+          - name: deck
+            attr: homeConfigurations.deck.activationPackage
+          - name: pho3nixf1re-macos
+            attr: darwinConfigurations.pho3nixf1re-macos.system
+          - name: cvent-macos
+            attr: darwinConfigurations.cvent-macos.system
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v32
+      - name: Evaluate the configuration
+        env:
+          ATTR: ${{ matrix.attr }}
+        run: nix eval --raw --no-update-lock-file ".#${ATTR}.drvPath"
