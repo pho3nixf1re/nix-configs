@@ -23,10 +23,6 @@
   # - https://github.com/NixOS/nix/issues/11728
   # - https://github.com/NixOS/nix/pull/14614
   nix.settings.download-buffer-size = 524288000;
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
 
   boot.supportedFilesystems = [ "ntfs" ];
 

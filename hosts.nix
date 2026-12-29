@@ -22,6 +22,7 @@
 
     deck = {
       class = "homeManager";
+      # The default SteamOS user on the Steam Deck. It must be this value.
       user = "deck";
       useCases = [
         "core"

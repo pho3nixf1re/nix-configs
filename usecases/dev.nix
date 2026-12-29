@@ -56,8 +56,6 @@
       "dash"
       "bruno"
       "switchhosts"
-      "dbeaver-community"
-      "tableplus"
     ];
     masApps = {
       "Developer" = 640199958;

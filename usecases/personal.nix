@@ -12,9 +12,9 @@
       ]
       ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
         libreoffice
-        # This causes Alfred to hang on macOS, so only install on Linux due to a
-        # bug in macOS 26 (Tahoe) that causes mds to index the entire app bundle. Or
-        # something like that. Either way this specific app causes Alfred to choke.
+        # Linux only: on macOS 26 it makes Alfred hang. The Mac uses Element X,
+        # installed by hand from the App Store because mas can't install iPad apps:
+        # https://github.com/mas-cli/mas/issues/321
         element-desktop
       ];
 

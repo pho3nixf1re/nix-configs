@@ -1,24 +1,44 @@
 {
-  flake.modules.homeManager.core = {
-    imports = [
-      ../modules/home/base.nix
-      ../modules/home/zsh/zsh.nix
-      ../modules/home/starship/starship.nix
-      ../modules/home/wezterm/wezterm.nix
-      ../modules/home/neovim/neovim.nix
-      ../modules/home/git/git.nix
-      ../modules/home/lazygit/lazygit.nix
-      ../modules/home/mise/mise.nix
-      ../modules/home/ssh/ssh.nix
-    ];
-    programs.obsidian.enable = true;
-  };
+  flake.modules.homeManager.core =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    {
+      imports = [
+        ../modules/home/base.nix
+        ../modules/home/zsh/zsh.nix
+        ../modules/home/starship/starship.nix
+        ../modules/home/wezterm/wezterm.nix
+        ../modules/home/neovim/neovim.nix
+        ../modules/home/git/git.nix
+        ../modules/home/lazygit/lazygit.nix
+        ../modules/home/mise/mise.nix
+        ../modules/home/ssh/ssh.nix
+      ];
+      programs.obsidian.enable = true;
+
+      # NixOS and macOS set this for the whole system, below.
+      nix = lib.mkIf config.targets.genericLinux.enable {
+        package = pkgs.nix;
+        settings.experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
+      };
+    };
 
   flake.modules.nixos.core = {
     imports = [
       ../modules/system/common.nix
       ../modules/system/store-cleanup.nix
       ../modules/system/utils.nix
+    ];
+    nix.settings.experimental-features = [
+      "nix-command"
+      "flakes"
     ];
   };
 
@@ -41,7 +61,7 @@
     nixpkgs.hostPlatform = "aarch64-darwin";
     # Touch ID for sudo.
     security.pam.services.sudo_local.touchIdAuth = true;
-    # The default is `$HOME/.zshrc` on macOS.
+    # The default is `$HOME/.zshrc` on macOS but I prefer XDG file layout standards.
     environment.variables.ZDOTDIR = "$HOME/.config/zsh";
     homebrew = {
       enable = true;
