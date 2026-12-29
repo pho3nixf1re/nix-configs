@@ -13,6 +13,10 @@
     };
     # See https://github.com/nix-community/nixpkgs-xr
     nixpkgs-xr.url = "github:nix-community/nixpkgs-xr";
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs-latest";
+    };
     import-tree.url = "github:vic/import-tree";
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
@@ -43,256 +47,16 @@
   };
 
   outputs =
-    {
-      nixpkgs,
-      nixpkgs-latest,
-      home-manager,
-      nixpkgs-xr,
-      plasma-manager,
-      sops-nix,
-      nix-darwin,
-      nix-homebrew,
-      homebrew-core,
-      homebrew-cask,
-      ...
-    }:
-    let
-      # The application channel.
-      mkPkgsLatest =
-        system:
-        import nixpkgs-latest {
-          inherit system;
-          config.allowUnfree = true;
-        };
-      pkgsLatest = mkPkgsLatest "x86_64-linux";
-      deckPkgs = pkgsLatest;
-      # Hands the application channel to every host's Home Manager so shared
-      # modules can reference `pkgsLatest` regardless of the host platform.
-      hmLatestArg =
-        { pkgs, ... }:
-        {
-          home-manager.extraSpecialArgs.pkgsLatest = mkPkgsLatest pkgs.stdenv.hostPlatform.system;
-        };
-      primaryUser = "pho3nixf1re";
-      primaryUserSopsAgeKeyFile = "/home/${primaryUser}/.config/sops/age/keys.txt";
-    in
-    {
-      nixosConfigurations = {
-        pho3nixf1re-nixos = nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit primaryUser;
-            sopsAgeKeyFile = primaryUserSopsAgeKeyFile;
-            # Available in any system module for packages that need to be on
-            # the latest channel (e.g. a driver not yet in the pinned system
-            # channel).
-            inherit pkgsLatest;
-          };
-          modules = [
-            (
-              { pkgs, ... }:
-              {
-                home-manager.extraSpecialArgs = {
-                  inherit primaryUser pkgsLatest;
-                  sopsAgeKeyFile = primaryUserSopsAgeKeyFile;
-                  # pkgsSystem gives HM modules access to the slow-pinned system
-                  # channel. Use this for packages that must match the running
-                  # system (e.g. kdePackages — Konsole/Yakuake must match Plasma).
-                  pkgsSystem = pkgs;
-                };
-              }
-            )
-            nixpkgs-xr.nixosModules.nixpkgs-xr
-            ./hosts/pho3nixf1re-nixos/configuration.nix
-            ./modules/system/common.nix
-            ./modules/system/store-cleanup.nix
-            ./modules/system/vr.nix
-            ./modules/system/utils.nix
-            ./modules/system/wireless-ap
-            ./modules/system/wired-vr-router
-            sops-nix.nixosModules.sops
-            home-manager.nixosModules.home-manager
-            {
-              home-manager.useGlobalPkgs = false;
-              home-manager.useUserPackages = true;
-              home-manager.backupFileExtension = "backup";
-              home-manager.sharedModules = [
-                plasma-manager.homeModules.plasma-manager
-                sops-nix.homeManagerModules.sops
-              ];
-              home-manager.users = {
-                ${primaryUser} =
-                  { ... }:
-                  {
-                    _module.args.pkgsPath = nixpkgs-latest.outPath;
-                    nixpkgs.config.allowUnfree = true;
-                    imports = [
-                      ./hosts/pho3nixf1re-nixos/home.nix
-                      ./profiles/personal.nix
-                      ./profiles/desktop-system.nix
-                      ./profiles/common.nix
-                    ];
-                  };
-              };
-            }
-          ];
-        };
-      };
-
-      homeConfigurations."deck" = home-manager.lib.homeManagerConfiguration {
-        pkgs = deckPkgs;
-        # The deck runs on the application channel already, but shared modules
-        # still expect the argument to be available.
-        extraSpecialArgs = {
-          pkgsLatest = deckPkgs;
-          # The deck has no separate system channel, so Plasma-matching
-          # packages come from the same pkgs the deck already runs on.
-          pkgsSystem = deckPkgs;
-          # Module arguments must be declared even when the module has a
-          # default, so mirror the default in profiles/personal.nix.
-          sopsAgeKeyFile = "/home/deck/.config/sops/age/keys.txt";
-        };
-        modules = [
-          plasma-manager.homeModules.plasma-manager
-          sops-nix.homeManagerModules.sops
-          ./hosts/steam-deck/home.nix
-          ./profiles/personal.nix
-          ./profiles/common.nix
-        ];
-      };
-
-      darwinConfigurations = {
-        pho3nixf1re-macos = nix-darwin.lib.darwinSystem {
-          modules = [
-            hmLatestArg
-            nix-homebrew.darwinModules.nix-homebrew
-            ./hosts/pho3nixf1re-macos/configuration.nix
-            ./modules/darwin/macos-apps.nix
-            ./modules/darwin/personal-apps.nix
-            ./modules/darwin/appearance.nix
-            ./modules/darwin/store-cleanup.nix
-            ./modules/system/common.nix
-            home-manager.darwinModules.home-manager
-            {
-              nix-homebrew = {
-                enable = true;
-
-                # Apple Silicon backwards compatibility: Also install Homebrew
-                # under the default Intel prefix for Rosetta 2.
-                enableRosetta = true;
-
-                user = "pho3nixf1re";
-
-                # Automatically migrate existing Homebrew installations.
-                autoMigrate = true;
-
-                # Declarative tap management
-                taps = {
-                  "homebrew/homebrew-core" = homebrew-core;
-                  "homebrew/homebrew-cask" = homebrew-cask;
-                };
-              };
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-              home-manager.backupFileExtension = "backup";
-              home-manager.sharedModules = [
-                sops-nix.homeManagerModules.sops
-              ];
-              home-manager.users.pho3nixf1re = {
-                imports = [
-                  ./profiles/common.nix
-                  ./profiles/macos.nix
-                ];
-              };
-            }
-            # Align homebrew taps config with nix-homebrew
-            (
-              { config, ... }:
-              {
-                homebrew.taps = builtins.attrNames config.nix-homebrew.taps;
-              }
-            )
-          ];
-        };
-
-        cvent-macos = nix-darwin.lib.darwinSystem {
-          modules = [
-            hmLatestArg
-            nix-homebrew.darwinModules.nix-homebrew
-            ./hosts/cvent-macos/configuration.nix
-            ./modules/darwin/macos-apps.nix
-            ./modules/darwin/appearance.nix
-            ./modules/darwin/store-cleanup.nix
-            ./modules/system/common.nix
-            home-manager.darwinModules.home-manager
-            {
-              nix-homebrew = {
-                enable = true;
-
-                # Apple Silicon backwards compatibility: Also install Homebrew
-                # under the default Intel prefix for Rosetta 2.
-                enableRosetta = true;
-
-                user = "mturney";
-
-                # Automatically migrate existing Homebrew installations.
-                autoMigrate = true;
-
-                # Declarative tap management
-                taps = {
-                  "homebrew/homebrew-core" = homebrew-core;
-                  "homebrew/homebrew-cask" = homebrew-cask;
-                };
-              };
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-              home-manager.backupFileExtension = "backup";
-              home-manager.sharedModules = [
-                sops-nix.homeManagerModules.sops
-              ];
-              home-manager.users.mturney = {
-                imports = [
-                  ./profiles/cvent.nix
-                  ./profiles/common.nix
-                ];
-              };
-            }
-            # Align homebrew taps config with nix-homebrew
-            (
-              { config, ... }:
-              {
-                homebrew.taps = builtins.attrNames config.nix-homebrew.taps;
-              }
-            )
-          ];
-        };
-      };
-
-      # Run these shells with `nix develop`
-      devShells =
-        nixpkgs-latest.lib.genAttrs
-          [
-            "aarch64-darwin"
-            "x86_64-linux"
-            "aarch64-linux"
-          ]
-          (
-            system:
-            {
-              database-tools = import ./modules/shells/database-tools.nix {
-                nixpkgs = nixpkgs-latest;
-                inherit system;
-              };
-              bun = import ./modules/shells/bun.nix {
-                nixpkgs = nixpkgs-latest;
-                inherit system;
-              };
-            }
-            // nixpkgs-latest.lib.optionalAttrs (system == "aarch64-darwin") {
-              iterm-automation = import ./modules/shells/iterm-automation.nix {
-                nixpkgs = nixpkgs-latest;
-                inherit system;
-              };
-            }
-          );
+    inputs:
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
+      systems = [
+        "aarch64-darwin"
+        "x86_64-linux"
+        "aarch64-linux"
+      ];
+      imports = [
+        (inputs.import-tree ./flake-modules)
+        ./hosts.nix
+      ];
     };
 }
