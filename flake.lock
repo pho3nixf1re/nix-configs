@@ -264,7 +264,7 @@
           "home-manager"
         ],
         "nixpkgs": [
-          "nixpkgs-latest"
+          "nixpkgs"
         ]
       },
       "locked": {

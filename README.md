@@ -33,7 +33,7 @@ sudo nixos-rebuild switch --flake .#pho3nixf1re-nixos
 ### On SteamOS
 
 ```bash
-nix run home-manager/master -- switch --flake .#deck@steamdeck
+nix run home-manager/master -- switch --flake .#deck
 ```
 
 ### On macOS with nix-darwin
@@ -42,10 +42,11 @@ First time setup requires installing [nix-darwin](https://github.com/nix-darwin/
 
 ```bash
 # Build and activate the darwin configuration
-nix run nix-darwin -- switch --flake .#cvent-macos
+# (use pho3nixf1re-macos on the personal Mac, cvent-macos on the work Mac)
+sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .#pho3nixf1re-macos
 
 # After first activation, use darwin-rebuild for subsequent builds
-darwin-rebuild switch --flake .#cvent-macos
+sudo darwin-rebuild switch --flake .#pho3nixf1re-macos
 ```
 
 ## Secrets
@@ -82,26 +83,25 @@ location and is set in [modules/home/zsh/zsh.nix](modules/home/zsh/zsh.nix#L19).
 hardcoded in the shell configuration and used throughout the system setup
 process.
 
-The variable is used by nix shell aliases (`nix-rebuild`, `nix-update`,
+The variable is used by nix shell aliases (`nix-apply`, `nix-update`,
 `nix-flake`, etc.) to locate the flake without requiring an explicit `--flake`
 path argument on every command.
 
 ## Documentation
 
-- **[ARCHITECTURE.md](docs/ARCHITECTURE.md)** - Design principles & patterns
 - **[AGENTS.md](docs/AGENTS.md)** - Instructions for AI/human agents
 - **[SECRETS.md](docs/SECRETS.md)** - Secrets management with 1Password & sops-nix
-
-- [Architecture & Design](docs/ARCHITECTURE.md) - Design principles and module patterns
-- [Agent Instructions](docs/AGENTS.md) - Guidelines for contributing (human & AI)
 
 ## Available Configurations
 
 **pho3nixf1re-nixos** (NixOS)
 - Target: Full desktop system
 
+**pho3nixf1re-macos** (nix-darwin)
+- Target: macOS personal system
+
 **cvent-macos** (nix-darwin)
 - Target: macOS work system
 
-**deck@steamdeck** (Home Manager)
+**deck** (Home Manager)
 - Target: Steam Deck user config
