@@ -33,11 +33,15 @@
 - `usecases/` replaces `profiles/` and the shared macOS app lists. Each file holds
   the NixOS, macOS and Home Manager parts of one use case, and `hosts.nix` lists
   the use cases of each machine. Every machine keeps the same apps and settings.
+- `AGENTS.md` at the repository root is the only copy of the agent instructions, and
+  its paths are now relative to the root.
 
 ### Removed
 
 - Intel Mac (`x86_64-darwin`) dev shells. nixpkgs no longer supports the
   platform.
+- `CLAUDE.md` and `docs/AGENTS.md`. Claude Code 2.1.277 and later reads
+  `AGENTS.md` directly.
 
 ### Fixed
 

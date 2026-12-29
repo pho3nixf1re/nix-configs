@@ -33,7 +33,7 @@ Full system control is available:
 - Network management
 - User creation
 
-Place system-level config in `../modules/nixos/`.
+Place system-level config in `modules/system/`.
 
 ### SteamOS (and Immutable Distros)
 
@@ -61,15 +61,15 @@ For other distros (Ubuntu, Fedora, Arch):
 
 ### Home Manager Modules
 
-Place Home Manager modules in `../modules/home/`.
+Place Home Manager modules in `modules/home/`.
 
 ### MacOS Modules
 
-Place MacOS (darwin) modules in `../modules/darwin/`.
+Place MacOS (darwin) modules in `modules/darwin/`.
 
 ### NixOS Modules
 
-Place NixOS system modules in `../modules/system/`.
+Place NixOS system modules in `modules/system/`.
 
 ### Use Cases (`usecases/`)
 
@@ -91,11 +91,11 @@ would then contain duplicates.
 
 1. **Identify scope**: Is this user-level or system-level? Is this MacOS or Linux?
 2. **Choose location**:
-   - User-level -> `../modules/home/`
-   - MacOS-specific -> `../modules/darwin/`
-   - System-level -> `../modules/system/`
+   - User-level -> `modules/home/`
+   - MacOS-specific -> `modules/darwin/`
+   - System-level -> `modules/system/`
 3. **Create focused module**: One concern per file
-4. **Update the use case**: Import the new module in the matching `../usecases/` file
+4. **Update the use case**: Import the new module in the matching `usecases/` file
 
 ## Common Patterns
 
