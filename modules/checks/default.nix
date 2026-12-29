@@ -92,6 +92,7 @@ in
 
     actionlint = mkCheck "actionlint" [ pkgs.actionlint ] "actionlint .github/workflows/*";
     deadnix = mkCheck "deadnix" [ pkgs.deadnix ] "deadnix --fail --exclude ${generated} -- .";
+    followups = mkCheck "followups" [ pkgs.jq ] "bash .github/scripts/followups.sh lint";
     gitleaks = mkCheck "gitleaks" [ pkgs.gitleaks ] "gitleaks dir . --redact --verbose --no-banner";
     luacheck = mkCheck "luacheck" [ pkgs.luaPackages.luacheck ] "luacheck --no-cache .";
     markdownlint = mkCheck "markdownlint" [ pkgs.markdownlint-cli2 ] "markdownlint-cli2 '**/*.md'";

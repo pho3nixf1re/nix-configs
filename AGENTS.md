@@ -19,6 +19,7 @@ This document provides guidelines for AI assistants and human contributors worki
 - ✅ Test that Home Manager configs work standalone
 - ✅ Document non-obvious configuration choices
 - ✅ Keep defaults minimal—users opt-in to features
+- ✅ Flag temporary workarounds with a `FOLLOWUP` comment (format in the README)
 
 ## Platform Considerations
 

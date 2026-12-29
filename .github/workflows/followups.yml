@@ -1,0 +1,30 @@
+name: Follow-ups
+
+on:
+  schedule:
+    - cron: "0 14 * * 1"
+  pull_request:
+    paths:
+      - .github/scripts/followups.sh
+      - .github/workflows/followups.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: Check flagged workarounds
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v32
+      - name: Open an issue for each one that needs action
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ github.event_name == 'pull_request' && 'dry-run' || 'open-issues' }}
+        run: .github/scripts/followups.sh "$MODE"
