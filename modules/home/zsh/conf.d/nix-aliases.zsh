@@ -12,7 +12,8 @@ Usage: nix-update [OPTIONS]
 Update flake inputs for nix configurations.
 
 OPTIONS:
-   --latest      Update nixpkgs-latest, home-manager, and nixpkgs-xr (apps, VR packages)
+   --latest      Update nixpkgs-latest, home-manager, plasma-manager, sops-nix,
+                 and nixpkgs-xr (apps, Home Manager modules, VR packages)
    --system      Update nixpkgs (system channel: kernel, Plasma)
    --homebrew    Update homebrew-core, homebrew-cask, and nix-homebrew
    --darwin      Update nix-darwin
@@ -37,8 +38,8 @@ EOF
   fi
 
   if [[ $update_latest -eq 1 ]]; then
-    echo "Updating nixpkgs-latest, home-manager, and nixpkgs-xr (apps, VR packages)..."
-    nix flake update nixpkgs-latest home-manager nixpkgs-xr --flake "$NIX_FLAKE_PATH"
+    echo "Updating nixpkgs-latest, home-manager, plasma-manager, sops-nix, and nixpkgs-xr..."
+    nix flake update nixpkgs-latest home-manager plasma-manager sops-nix nixpkgs-xr --flake "$NIX_FLAKE_PATH"
   fi
 
   if [[ $update_system -eq 1 ]]; then
