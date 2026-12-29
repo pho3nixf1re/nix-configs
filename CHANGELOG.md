@@ -14,6 +14,9 @@
   which CI caches. CI also scans the full Git history.
 - `lint` dev shell with every linter, for running them by hand.
 - Weekly workflow that opens an issue when a new Shuck version is out.
+- `FOLLOWUP` comments flag temporary workarounds. A weekly workflow checks them and
+  opens an issue when one can be removed or its upstream fix was closed. See the
+  README for the format.
 - Optional pre-commit hook that blocks commits containing secrets. See the README
   to turn it on.
 
