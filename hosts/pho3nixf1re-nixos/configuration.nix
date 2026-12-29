@@ -159,13 +159,6 @@
     LC_TIME = "en_US.UTF-8";
   };
 
-  # Enable the KDE Plasma Desktop Environment with wayland.
-  services.displayManager.sddm = {
-    enable = true;
-    wayland.enable = true;
-  };
-  services.desktopManager.plasma6.enable = true;
-
   # Configure keymap for login screen.
   services.xserver.xkb = {
     layout = "us,us";
@@ -196,22 +189,6 @@
 
       Defaults timestamp_timeout=60
     '';
-    extraRules = [
-      {
-        users = [ primaryUser ];
-        commands = [
-          # Allows SMB mounts, see `modules/home/feliciterra-fileshares.nix`
-          {
-            command = "/run/wrappers/bin/mount -t cifs //10.0.0.105/feliciterra-storage /home/${primaryUser}/mnt/feliciterra *";
-            options = [ "NOPASSWD" ];
-          }
-          {
-            command = "/run/wrappers/bin/umount /home/${primaryUser}/mnt/feliciterra";
-            options = [ "NOPASSWD" ];
-          }
-        ];
-      }
-    ];
   };
 
   services.pipewire = {
@@ -251,8 +228,6 @@
     };
   };
 
-  nixpkgs.config.allowUnfree = true;
-
   environment.systemPackages = with pkgs; [
     # Flakes clones its dependencies through the git command, so git must be installed first.
     git
@@ -277,28 +252,7 @@
 
   programs.zsh.enable = true;
 
-  programs._1password.enable = true;
-  programs._1password-gui = {
-    enable = true;
-    # Certain features, including CLI integration and system authentication
-    # support, require enabling PolKit integration on some desktop environments
-    # (e.g. Plasma).
-    polkitPolicyOwners = [ primaryUser ];
-  };
-
   hardware.bluetooth.enable = true;
-
-  # Support for the xbox controller USB dongle.
-  hardware.xone.enable = true;
-  programs.steam = {
-    enable = true;
-    remotePlay.openFirewall = true;
-    localNetworkGameTransfers.openFirewall = true;
-    gamescopeSession.enable = true;
-    extraPackages = with pkgs; [
-      jdk
-    ];
-  };
 
   programs.java.enable = true;
 

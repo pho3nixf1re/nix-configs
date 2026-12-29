@@ -37,6 +37,9 @@
   machines.
 - `AGENTS.md` at the repository root is the only copy of the agent instructions, and
   its paths are now relative to the root.
+- Steam, 1Password, Plasma and the NAS mount's `sudo` rule moved from the NixOS
+  host file into their use cases. The host file now holds only hardware, boot,
+  networking and other settings for that machine.
 
 ### Removed
 

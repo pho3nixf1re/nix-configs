@@ -1,4 +1,23 @@
 {
+  # Allows SMB mounts, see `modules/home/feliciterra-fileshares.nix`.
+  flake.modules.nixos.homelab = { primaryUser, ... }: {
+    security.sudo.extraRules = [
+      {
+        users = [ primaryUser ];
+        commands = [
+          {
+            command = "/run/wrappers/bin/mount -t cifs //10.0.0.105/feliciterra-storage /home/${primaryUser}/mnt/feliciterra *";
+            options = [ "NOPASSWD" ];
+          }
+          {
+            command = "/run/wrappers/bin/umount /home/${primaryUser}/mnt/feliciterra";
+            options = [ "NOPASSWD" ];
+          }
+        ];
+      }
+    ];
+  };
+
   flake.modules.homeManager.homelab =
     {
       config,

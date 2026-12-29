@@ -1,4 +1,15 @@
 {
+  flake.modules.nixos.onepassword = { primaryUser, ... }: {
+    programs._1password.enable = true;
+    programs._1password-gui = {
+      enable = true;
+      # Certain features, including CLI integration and system authentication
+      # support, require enabling PolKit integration on some desktop environments
+      # (e.g. Plasma).
+      polkitPolicyOwners = [ primaryUser ];
+    };
+  };
+
   flake.modules.darwin.onepassword.homebrew.casks = [
     "1password"
     "1password-cli"
