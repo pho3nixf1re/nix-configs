@@ -2,7 +2,7 @@
 # Setup script for sops-nix with SMB credentials from 1Password. Run this script
 # to create or refresh encrypted SMB secrets when they change.
 #
-# Automatically runs setup-age-key.sh if the age key doesn't exist yet.
+# Runs `nix run .#setup-secrets` first if the age key doesn't exist yet.
 
 set -euo pipefail
 
@@ -20,26 +20,26 @@ echo "This fetches secrets from 1Password and encrypts them with sops."
 echo "Encrypted secrets are SAFE to commit to git."
 echo
 
-# Ensure age key exists (delegates to setup-age-key.sh)
+# Ensure age key exists (delegates to setup-secrets)
 if [ ! -f "$AGE_KEY_FILE" ]; then
     echo "🔑 Age key not found at $AGE_KEY_FILE"
-    echo "   Running setup-age-key.sh..."
+    echo "   Running nix run .#setup-secrets..."
     echo
-    "$SCRIPT_DIR/setup-age-key.sh"
+    nix run "$SCRIPT_DIR#setup-secrets"
     echo
 fi
 
 # Verify age key is present after attempting setup
 if [ ! -f "$AGE_KEY_FILE" ]; then
     echo "❌ Age key still not found at $AGE_KEY_FILE"
-    echo "   Run ./setup-age-key.sh manually to debug."
+    echo "   Run nix run .#setup-secrets manually to debug."
     exit 1
 fi
 
 # Check for required tools
 if ! command -v op &> /dev/null; then
     echo "❌ 1Password CLI not found."
-    echo "   Install with: nix shell nixpkgs#_1password-cli"
+    echo "   Build this machine's configuration first; it installs op."
     exit 1
 fi
 
@@ -115,5 +115,5 @@ echo "  3. Check mount: systemctl --user status smb-mount-feliciterra"
 echo "  4. Verify: ls ~/mnt/feliciterra"
 echo
 echo "💡 To update secrets: edit with 'sops secrets/smb.yaml' or run this script again"
-echo "📝 On new machines: Clone repo → ./setup-age-key.sh → rebuild"
+echo "📝 On new machines: Clone repo → build → nix run .#setup-secrets"
 echo "🔐 Encrypted secrets are safe to commit to git!"

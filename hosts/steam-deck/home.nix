@@ -13,6 +13,9 @@
   # Note: triggers a GPU driver warning on SteamOS, but it is harmless.
   targets.genericLinux.enable = true;
 
+  # SteamOS has no sudo rule for mounts, and the deck is often off the LAN.
+  services.smb-mounts.backend = "rclone";
+
   home.packages = with pkgs; [
     home-manager
     _1password-gui
