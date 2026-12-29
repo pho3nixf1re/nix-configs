@@ -57,9 +57,7 @@
       ...
     }:
     let
-      # The application channel, for modules that need it explicitly. Home
-      # Manager's own `pkgs` already comes from this channel on every host;
-      # packages that must match the running Plasma use `pkgsSystem` instead.
+      # The application channel.
       mkPkgsLatest =
         system:
         import nixpkgs-latest {
@@ -114,10 +112,6 @@
             sops-nix.nixosModules.sops
             home-manager.nixosModules.home-manager
             {
-              # useGlobalPkgs = false lets HM evaluate its own nixpkgs instance.
-              # On its own that instance still reuses the system channel's path;
-              # `pkgsPath` below is what points it at nixpkgs-latest, keeping
-              # apps up-to-date independently of the pinned system channel.
               home-manager.useGlobalPkgs = false;
               home-manager.useUserPackages = true;
               home-manager.backupFileExtension = "backup";
