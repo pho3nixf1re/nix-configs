@@ -47,7 +47,7 @@
         # On macOS these come from Homebrew, below.
         ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
           opencode
-          # FOLLOWUP(pr NixOS/nixpkgs#585502 in nixpkgs-latest): use pkgsLatest.orca-ide, and remove modules/home/orca and its update workflow
+          # FOLLOWUP(pr NixOS/nixpkgs#585502 in nixpkgs-latest): use pkgsLatest.orca-ide and remove modules/home/orca
           ((callPackage ../modules/home/orca/package.nix { }).overrideAttrs {
             preFixup = "gappsWrapperArgs+=(--set-default ORCA_TELEMETRY_DISABLED 1)";
           })

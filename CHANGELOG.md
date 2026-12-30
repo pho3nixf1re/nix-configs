@@ -9,12 +9,16 @@
   build it from Orca's official Linux package. The packaging is a copy of an open
   nixpkgs pull request, until that is merged. On Linux the command is `orca-ide`.
   Its usage data is turned off on every machine.
-- Weekly workflow that opens an issue when a new Orca version is out for Linux. Run
-  `modules/home/orca/update.sh apply` to update.
+- `modules/home/orca/update.sh apply` updates Orca on Linux.
 
 ### Changed
 
 - `nix-update --homebrew` also updates `homebrew-orca`.
+- One weekly workflow replaces the separate ones for Shuck, Claude Desktop and
+  `FOLLOWUP` comments, and covers Orca. It checks every package that has an
+  `update.sh` next to its `package.nix`, so a new package needs no
+  workflow change. See the README.
+- `modules/checks/shuck/update.sh apply` updates Shuck.
 
 ## 2026-12-29
 
