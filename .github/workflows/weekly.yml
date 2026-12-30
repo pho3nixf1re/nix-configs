@@ -1,0 +1,35 @@
+name: Weekly checks
+
+on:
+  schedule:
+    - cron: "0 14 * * 1"
+  pull_request:
+    paths:
+      - .github/scripts/**
+      - .github/workflows/weekly.yml
+      - modules/**/package.nix
+      - modules/**/update.sh
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: Updates and follow-ups
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MODE: ${{ github.event_name == 'pull_request' && 'dry-run' || 'open-issues' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v32
+      - name: Look for new package versions
+        run: .github/scripts/updates.sh "$MODE"
+      - name: Check flagged workarounds
+        if: ${{ !cancelled() }}
+        run: .github/scripts/followups.sh "$MODE"

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-30
+
+### Changed
+
+- One weekly workflow replaces the separate ones for Shuck, Claude Desktop and
+  `FOLLOWUP` comments. It checks every package that has an `update.sh` next to its
+  `package.nix`, so a new package needs no workflow change. See the README.
+- `modules/checks/shuck/update.sh apply` updates Shuck.
+
 ## 2026-12-29
 
 ### Added

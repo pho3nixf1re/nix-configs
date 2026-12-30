@@ -182,6 +182,17 @@ To scan for secrets before every commit, run this once in each clone:
 git config core.hooksPath .githooks
 ```
 
+## Package updates
+
+Packages pinned in this repository have an `update.sh` next to their `package.nix`:
+
+- `update.sh latest` prints the newest version.
+- `update.sh apply` writes that version and its hashes to `package.nix`.
+
+A workflow runs every `modules/**/update.sh` on Mondays and opens an issue for each
+package that is out of date. To add a package to the check, add these two files in a
+directory named after it. The workflow needs no change.
+
 ## Temporary workarounds
 
 Flag a workaround that should be removed later with a `FOLLOWUP` comment on one
@@ -197,7 +208,7 @@ line. The condition says what it is waiting for, and the text says what to do th
 - `cached` waits until the unmodified package is in cache.nixos.org. Use it when
   there is no pull request to wait for.
 
-A workflow checks every comment on Mondays and opens one issue for each that needs
+The same workflow checks every comment on Mondays and opens one issue for each that needs
 action. It also opens one if the pull request is closed without being merged.
 
 ## Documentation
