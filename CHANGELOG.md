@@ -19,6 +19,7 @@
   `update.sh` next to its `package.nix`, so a new package needs no
   workflow change. See the README.
 - `modules/checks/shuck/update.sh apply` updates Shuck.
+- Claude Desktop on Linux is updated from 20.3155.2 to 20.10192.0.
 
 ## 2026-12-29
 
