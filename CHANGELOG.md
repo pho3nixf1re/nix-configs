@@ -8,6 +8,7 @@
   it from Orca's Homebrew tap and it updates itself there. NixOS and the Steam Deck
   build it from Orca's official Linux package. The packaging is a copy of an open
   nixpkgs pull request, until that is merged. On Linux the command is `orca-ide`.
+  Its usage data is turned off on every machine.
 - Weekly workflow that opens an issue when a new Orca version is out for Linux. Run
   `modules/home/orca/update.sh apply` to update.
 
