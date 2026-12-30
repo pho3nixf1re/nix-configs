@@ -2,11 +2,22 @@
 
 ## 2026-12-30
 
+### Added
+
+- Orca, an IDE for running coding agents side by side, on every machine. The Macs get
+  it from Orca's Homebrew tap and it updates itself there. NixOS and the Steam Deck
+  build it from Orca's official Linux package. The packaging is a copy of an open
+  nixpkgs pull request, until that is merged. On Linux the command is `orca-ide`.
+  Its usage data is turned off on every machine.
+- `modules/home/orca/update.sh apply` updates Orca on Linux.
+
 ### Changed
 
+- `nix-update --homebrew` also updates `homebrew-orca`.
 - One weekly workflow replaces the separate ones for Shuck, Claude Desktop and
-  `FOLLOWUP` comments. It checks every package that has an `update.sh` next to its
-  `package.nix`, so a new package needs no workflow change. See the README.
+  `FOLLOWUP` comments, and covers Orca. It checks every package that has an
+  `update.sh` next to its `package.nix`, so a new package needs no
+  workflow change. See the README.
 - `modules/checks/shuck/update.sh apply` updates Shuck.
 
 ## 2026-12-29
