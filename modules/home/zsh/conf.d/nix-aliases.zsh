@@ -16,7 +16,7 @@ OPTIONS:
                  flake-parts, and import-tree (apps, and the libraries that build this flake)
    --system      Update nixpkgs, plasma-manager, and nixpkgs-xr
                  (system channel: kernel, Plasma, VR packages)
-   --homebrew    Update homebrew-core, homebrew-cask, and nix-homebrew
+   --homebrew    Update homebrew-core, homebrew-cask, homebrew-orca, and nix-homebrew
    --darwin      Update nix-darwin
    -h, --help    Show this help message
 
@@ -59,8 +59,8 @@ EOF
   fi
 
   if [[ $update_homebrew -eq 1 ]]; then
-    echo "Updating homebrew-core, homebrew-cask, and nix-homebrew..."
-    nix flake update homebrew-core homebrew-cask nix-homebrew --flake "$NIX_FLAKE_PATH"
+    echo "Updating homebrew-core, homebrew-cask, homebrew-orca, and nix-homebrew..."
+    nix flake update homebrew-core homebrew-cask homebrew-orca nix-homebrew --flake "$NIX_FLAKE_PATH"
   fi
 
   if [[ $update_darwin -eq 1 ]]; then

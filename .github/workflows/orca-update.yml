@@ -1,0 +1,55 @@
+name: Orca update
+
+on:
+  schedule:
+    - cron: "0 14 * * 1"
+  pull_request:
+    paths:
+      - .github/workflows/orca-update.yml
+      - modules/home/orca/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: Look for a new Orca version
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Open an issue if Orca is out of date
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          current=$(sed -n 's/^  version = "\(.*\)";/\1/p' modules/home/orca/package.nix)
+          latest=$(modules/home/orca/update.sh latest)
+          echo "Current: $current, latest: $latest"
+          [ -n "$current" ] && [ -n "$latest" ]
+          newest=$(printf '%s\n' "$current" "$latest" | sort -V | tail -n 1)
+          if [ "$newest" = "$current" ] || [ "$EVENT" = pull_request ]; then exit 0; fi
+
+          title="Update Orca to $latest"
+          body="Orca is pinned to $current in \`modules/home/orca/package.nix\`. To update it, run this, check that it builds and commit the result:
+
+          \`\`\`bash
+          modules/home/orca/update.sh apply
+          \`\`\`
+
+          The script takes the version, hashes and Electron version from Orca's latest GitHub release."
+
+          issues=$(gh issue list --state all --limit 1000 --json number,state,title)
+          if jq -e --arg title "$title" 'any(.[]; .title == $title)' <<< "$issues"; then exit 0; fi
+
+          # Releases are frequent, so reuse an open issue for an older version.
+          open=$(jq -r 'map(select(.state == "OPEN" and (.title | startswith("Update Orca to ")))) | first.number // empty' <<< "$issues")
+          if [ -n "$open" ]; then
+            gh issue edit "$open" --title "$title" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
