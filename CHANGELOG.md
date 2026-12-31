@@ -4,9 +4,10 @@
 
 ### Added
 
-- A rule that tells coding agents to use Nix for temporary tooling, on every
-  machine. Claude Code, opencode and Copilot read it, also when Orca starts them.
-  Edit it in `modules/home/agent-rules/nix.md`.
+- Global instructions for coding agents in `~/.agents/AGENTS.md`, on every machine:
+  use Nix for temporary tooling, and Context7 for library documentation. Claude Code
+  references the file, and opencode and Copilot link to it, also when Orca starts
+  them. Edit the rules in `modules/home/agent-rules/`.
 
 ## 2026-12-30
 
