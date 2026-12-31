@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-31
+
+### Added
+
+- Global instructions for coding agents in `~/.agents/AGENTS.md`, on every machine:
+  use Nix for temporary tooling, and Context7 for library documentation. Claude Code
+  references the file, and opencode and Copilot link to it, also when Orca starts
+  them. Edit the rules in `modules/home/agent-rules/`.
+
 ## 2026-12-30
 
 ### Added

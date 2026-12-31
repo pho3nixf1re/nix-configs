@@ -9,7 +9,10 @@
       ...
     }:
     {
-      imports = [ ../modules/home/containers/containers.nix ];
+      imports = [
+        ../modules/home/agent-rules/agent-rules.nix
+        ../modules/home/containers/containers.nix
+      ];
 
       programs.claude-code.enable = true;
       programs.vscode.enable = true;
