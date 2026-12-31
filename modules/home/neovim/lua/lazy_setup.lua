@@ -4,7 +4,7 @@ require("lazy").setup({
 	-- AstroNvim core
 	{
 		"AstroNvim/AstroNvim",
-		version = "^5",
+		version = "^7",
 		import = "astronvim.plugins",
 	},
 	-- AstroCommunity plugin specs (colorscheme, language packs, etc.)
