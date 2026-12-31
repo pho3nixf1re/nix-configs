@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-31
+
+### Added
+
+- A rule that tells coding agents to use Nix for temporary tooling, on every
+  machine. Claude Code, opencode and Copilot read it, also when Orca starts them.
+  Edit it in `modules/home/agent-rules/nix.md`.
+
 ## 2026-12-30
 
 ### Added
